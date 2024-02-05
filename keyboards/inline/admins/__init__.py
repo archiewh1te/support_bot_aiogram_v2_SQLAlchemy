@@ -1,0 +1,1 @@
+from keyboards.inline.admins.menu_admin_panel import kb_adm_pnl, kb_profile_pnl, kb_edit_pnl, kb_notice_pnl, kb_applications_pnl, kb_store_pnl, kb_edit_store_menu

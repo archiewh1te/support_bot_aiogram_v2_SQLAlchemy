@@ -1,0 +1,1146 @@
+executor.py [LINE:362] #INFO     [2024-02-05 12:44:57,553]  Bot: Testing bot [@archiewhitebot_bot]
+base.py [LINE:1901] #INFO     [2024-02-05 12:44:57,903]  select pg_catalog.version()
+base.py [LINE:1906] #INFO     [2024-02-05 12:44:57,904]  [raw sql] ()
+base.py [LINE:1901] #INFO     [2024-02-05 12:44:57,911]  select current_schema()
+base.py [LINE:1906] #INFO     [2024-02-05 12:44:57,912]  [raw sql] ()
+base.py [LINE:1901] #INFO     [2024-02-05 12:44:57,915]  show standard_conforming_strings
+base.py [LINE:1906] #INFO     [2024-02-05 12:44:57,915]  [raw sql] ()
+base.py [LINE:1091] #INFO     [2024-02-05 12:44:57,918]  BEGIN (implicit)
+base.py [LINE:1901] #INFO     [2024-02-05 12:44:57,924]  SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+base.py [LINE:1906] #INFO     [2024-02-05 12:44:57,925]  [generated in 0.00072s] ('admins', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+base.py [LINE:1901] #INFO     [2024-02-05 12:44:57,948]  SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+base.py [LINE:1906] #INFO     [2024-02-05 12:44:57,948]  [cached since 0.02469s ago] ('registrations', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+base.py [LINE:1901] #INFO     [2024-02-05 12:44:57,950]  SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+base.py [LINE:1906] #INFO     [2024-02-05 12:44:57,950]  [cached since 0.02622s ago] ('Applications', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+base.py [LINE:1901] #INFO     [2024-02-05 12:44:57,951]  SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+base.py [LINE:1906] #INFO     [2024-02-05 12:44:57,951]  [cached since 0.02765s ago] ('shops', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+base.py [LINE:1134] #INFO     [2024-02-05 12:44:57,952]  COMMIT
+dispatcher.py [LINE:359] #INFO     [2024-02-05 12:44:58,294]  Start polling.
+base.py [LINE:1091] #INFO     [2024-02-05 12:45:08,094]  BEGIN (implicit)
+base.py [LINE:1901] #INFO     [2024-02-05 12:45:08,100]  SELECT registrations.user_id, registrations.tg_first_name, registrations.tg_last_name, registrations.famils, registrations.username, registrations.phone, registrations.magazin, registrations.status, registrations.access, registrations.reason, registrations.created_at, registrations.updated_at 
+FROM registrations 
+WHERE registrations.user_id = $1::BIGINT
+base.py [LINE:1906] #INFO     [2024-02-05 12:45:08,100]  [generated in 0.00067s] (622836592,)
+base.py [LINE:1901] #INFO     [2024-02-05 12:45:08,112]  SELECT registrations.user_id, registrations.tg_first_name, registrations.tg_last_name, registrations.famils, registrations.username, registrations.phone, registrations.magazin, registrations.status, registrations.access, registrations.reason, registrations.created_at, registrations.updated_at 
+FROM registrations 
+WHERE registrations.user_id = $1::BIGINT AND registrations.status = $2::VARCHAR
+base.py [LINE:1906] #INFO     [2024-02-05 12:45:08,113]  [generated in 0.00080s] (622836592, 'active')
+errors_handler.py [LINE:67] #ERROR    [2024-02-05 12:45:48,025]  Update: {"update_id": 659977261, "callback_query": {"id": "2675062793863444905", "from": {"id": 622836592, "is_bot": false, "first_name": "ArchieWh1te", "username": "archiewh1te", "language_code": "ru"}, "message": {"message_id": 9435, "from": {"id": 6963064831, "is_bot": true, "first_name": "Testing bot", "username": "archiewhitebot_bot"}, "chat": {"id": 622836592, "first_name": "ArchieWh1te", "username": "archiewh1te", "type": "private"}, "date": 1707137120, "reply_to_message": {"message_id": 9434, "from": {"id": 622836592, "is_bot": false, "first_name": "ArchieWh1te", "username": "archiewh1te", "language_code": "ru"}, "chat": {"id": 622836592, "first_name": "ArchieWh1te", "username": "archiewh1te", "type": "private"}, "date": 1707137120, "text": "куку"}, "text": "Бот не видит 👀 что вы пишите, если вы подали заявку то дождитесь ответа от Технической поддержки.\nЕсли ответа нет, то начните сначала,\nнажмите кнопку ✉Задать вопрос\n❗Просьба закрывать заявки после ответа от Технической поддержки❗", "entities": [{"type": "bold", "offset": 4, "length": 11}, {"type": "bold", "offset": 151, "length": 14}, {"type": "bold", "offset": 175, "length": 16}], "reply_markup": {"inline_keyboard": [[{"text": "✉ Задать вопрос", "callback_data": "start_question"}]]}}, "chat_instance": "-6307590553760255059", "data": "start_question"}} 
+Exception: [Errno 2] No such file or directory: 'logs/server/start_question'
+Traceback (most recent call last):
+  File "C:\Users\archiewh1te\AppData\Local\Programs\Python\Python310\lib\site-packages\aiogram\dispatcher\dispatcher.py", line 284, in process_update
+    return await self.callback_query_handlers.notify(update.callback_query)
+  File "C:\Users\archiewh1te\AppData\Local\Programs\Python\Python310\lib\site-packages\aiogram\dispatcher\handler.py", line 117, in notify
+    response = await handler_obj.handler(*args, **partial_data)
+  File "C:\Users\archiewh1te\PycharmProjects\support_bot_aiogram_2_SQLAlchemy\handlers\admins\admin_panel\download_logs.py", line 128, in download_logs_server
+    logs_file = InputFile(f'logs/server/{call.data}')
+  File "C:\Users\archiewh1te\AppData\Local\Programs\Python\Python310\lib\site-packages\aiogram\types\input_file.py", line 40, in __init__
+    self._file = open(path_or_bytesio, 'rb')
+FileNotFoundError: [Errno 2] No such file or directory: 'logs/server/start_question'
+base_events.py [LINE:1729] #ERROR    [2024-02-05 12:56:44,727]  Task exception was never retrieved
+future: <Task finished name='Task-22' coro=<Dispatcher._process_polling_updates() done, defined at C:\Users\archiewh1te\AppData\Local\Programs\Python\Python310\lib\site-packages\aiogram\dispatcher\dispatcher.py:410> exception=FileNotFoundError(2, 'No such file or directory')>
+Traceback (most recent call last):
+  File "C:\Users\archiewh1te\AppData\Local\Programs\Python\Python310\lib\site-packages\aiogram\dispatcher\dispatcher.py", line 418, in _process_polling_updates
+    for responses in itertools.chain.from_iterable(await self.process_updates(updates, fast)):
+  File "C:\Users\archiewh1te\AppData\Local\Programs\Python\Python310\lib\site-packages\aiogram\dispatcher\dispatcher.py", line 236, in process_updates
+    return await asyncio.gather(*tasks)
+  File "C:\Users\archiewh1te\AppData\Local\Programs\Python\Python310\lib\site-packages\aiogram\dispatcher\handler.py", line 117, in notify
+    response = await handler_obj.handler(*args, **partial_data)
+  File "C:\Users\archiewh1te\AppData\Local\Programs\Python\Python310\lib\site-packages\aiogram\dispatcher\dispatcher.py", line 284, in process_update
+    return await self.callback_query_handlers.notify(update.callback_query)
+  File "C:\Users\archiewh1te\AppData\Local\Programs\Python\Python310\lib\site-packages\aiogram\dispatcher\handler.py", line 117, in notify
+    response = await handler_obj.handler(*args, **partial_data)
+  File "C:\Users\archiewh1te\PycharmProjects\support_bot_aiogram_2_SQLAlchemy\handlers\admins\admin_panel\download_logs.py", line 128, in download_logs_server
+    logs_file = InputFile(f'logs/server/{call.data}')
+  File "C:\Users\archiewh1te\AppData\Local\Programs\Python\Python310\lib\site-packages\aiogram\types\input_file.py", line 40, in __init__
+    self._file = open(path_or_bytesio, 'rb')
+FileNotFoundError: [Errno 2] No such file or directory: 'logs/server/start_question'
+base.py [LINE:1091] #INFO     [2024-02-05 12:56:44,855]  BEGIN (implicit)
+base.py [LINE:1901] #INFO     [2024-02-05 12:56:44,856]  SELECT registrations.user_id, registrations.tg_first_name, registrations.tg_last_name, registrations.famils, registrations.username, registrations.phone, registrations.magazin, registrations.status, registrations.access, registrations.reason, registrations.created_at, registrations.updated_at 
+FROM registrations 
+WHERE registrations.user_id = $1::BIGINT
+base.py [LINE:1906] #INFO     [2024-02-05 12:56:44,856]  [cached since 696.8s ago] (622836592,)
+base.py [LINE:1091] #INFO     [2024-02-05 12:57:06,019]  BEGIN (implicit)
+base.py [LINE:1901] #INFO     [2024-02-05 12:57:06,019]  SELECT registrations.user_id, registrations.tg_first_name, registrations.tg_last_name, registrations.famils, registrations.username, registrations.phone, registrations.magazin, registrations.status, registrations.access, registrations.reason, registrations.created_at, registrations.updated_at 
+FROM registrations 
+WHERE registrations.user_id = $1::BIGINT
+base.py [LINE:1906] #INFO     [2024-02-05 12:57:06,020]  [cached since 717.9s ago] (622836592,)
+base.py [LINE:1091] #INFO     [2024-02-05 12:58:06,212]  BEGIN (implicit)
+base.py [LINE:1901] #INFO     [2024-02-05 12:58:06,214]  SELECT admins.user_id, admins.first_name, admins.last_name, admins.user_name, admins.status, admins.flag, admins.access, admins.created_at, admins.updated_at 
+FROM admins 
+WHERE admins.user_id = $1::BIGINT AND admins.flag = $2::VARCHAR
+base.py [LINE:1906] #INFO     [2024-02-05 12:58:06,215]  [generated in 0.00071s] (622836592, 'admin')
+base.py [LINE:1901] #INFO     [2024-02-05 12:58:06,231]  SELECT "Applications".app_id, "Applications".user_id, "Applications".status, "Applications".tg_first_name, "Applications".tg_last_name, "Applications".famils, "Applications".username, "Applications".phone, "Applications".magazin, "Applications".text_app, "Applications".time_create_app, "Applications".reply_text_admin, "Applications".by_admin, "Applications".created_at, "Applications".updated_at 
+FROM "Applications" ORDER BY "Applications".app_id
+base.py [LINE:1906] #INFO     [2024-02-05 12:58:06,232]  [generated in 0.00088s] ()
+base.py [LINE:1091] #INFO     [2024-02-05 12:58:07,915]  BEGIN (implicit)
+base.py [LINE:1901] #INFO     [2024-02-05 12:58:07,916]  SELECT "Applications".app_id, "Applications".user_id, "Applications".status, "Applications".tg_first_name, "Applications".tg_last_name, "Applications".famils, "Applications".username, "Applications".phone, "Applications".magazin, "Applications".text_app, "Applications".time_create_app, "Applications".reply_text_admin, "Applications".by_admin, "Applications".created_at, "Applications".updated_at 
+FROM "Applications" ORDER BY "Applications".app_id
+base.py [LINE:1906] #INFO     [2024-02-05 12:58:07,917]  [cached since 1.686s ago] ()
+base.py [LINE:1091] #INFO     [2024-02-05 12:58:14,719]  BEGIN (implicit)
+base.py [LINE:1901] #INFO     [2024-02-05 12:58:14,720]  SELECT "Applications".app_id, "Applications".user_id, "Applications".status, "Applications".tg_first_name, "Applications".tg_last_name, "Applications".famils, "Applications".username, "Applications".phone, "Applications".magazin, "Applications".text_app, "Applications".time_create_app, "Applications".reply_text_admin, "Applications".by_admin, "Applications".created_at, "Applications".updated_at 
+FROM "Applications" ORDER BY "Applications".app_id
+base.py [LINE:1906] #INFO     [2024-02-05 12:58:14,721]  [cached since 8.49s ago] ()
+base.py [LINE:1091] #INFO     [2024-02-05 12:58:16,306]  BEGIN (implicit)
+base.py [LINE:1901] #INFO     [2024-02-05 12:58:16,307]  SELECT "Applications".app_id, "Applications".user_id, "Applications".status, "Applications".tg_first_name, "Applications".tg_last_name, "Applications".famils, "Applications".username, "Applications".phone, "Applications".magazin, "Applications".text_app, "Applications".time_create_app, "Applications".reply_text_admin, "Applications".by_admin, "Applications".created_at, "Applications".updated_at 
+FROM "Applications" ORDER BY "Applications".app_id
+base.py [LINE:1906] #INFO     [2024-02-05 12:58:16,307]  [cached since 10.08s ago] ()
+base.py [LINE:1091] #INFO     [2024-02-05 12:58:18,199]  BEGIN (implicit)
+base.py [LINE:1901] #INFO     [2024-02-05 12:58:18,200]  SELECT "Applications".app_id, "Applications".user_id, "Applications".status, "Applications".tg_first_name, "Applications".tg_last_name, "Applications".famils, "Applications".username, "Applications".phone, "Applications".magazin, "Applications".text_app, "Applications".time_create_app, "Applications".reply_text_admin, "Applications".by_admin, "Applications".created_at, "Applications".updated_at 
+FROM "Applications" ORDER BY "Applications".app_id
+base.py [LINE:1906] #INFO     [2024-02-05 12:58:18,200]  [cached since 11.97s ago] ()
+base.py [LINE:1091] #INFO     [2024-02-05 12:58:20,165]  BEGIN (implicit)
+base.py [LINE:1901] #INFO     [2024-02-05 12:58:20,166]  SELECT "Applications".app_id, "Applications".user_id, "Applications".status, "Applications".tg_first_name, "Applications".tg_last_name, "Applications".famils, "Applications".username, "Applications".phone, "Applications".magazin, "Applications".text_app, "Applications".time_create_app, "Applications".reply_text_admin, "Applications".by_admin, "Applications".created_at, "Applications".updated_at 
+FROM "Applications" ORDER BY "Applications".app_id
+base.py [LINE:1906] #INFO     [2024-02-05 12:58:20,167]  [cached since 13.94s ago] ()
+base.py [LINE:1091] #INFO     [2024-02-05 12:58:21,581]  BEGIN (implicit)
+base.py [LINE:1901] #INFO     [2024-02-05 12:58:21,582]  SELECT "Applications".app_id, "Applications".user_id, "Applications".status, "Applications".tg_first_name, "Applications".tg_last_name, "Applications".famils, "Applications".username, "Applications".phone, "Applications".magazin, "Applications".text_app, "Applications".time_create_app, "Applications".reply_text_admin, "Applications".by_admin, "Applications".created_at, "Applications".updated_at 
+FROM "Applications" ORDER BY "Applications".app_id
+base.py [LINE:1906] #INFO     [2024-02-05 12:58:21,583]  [cached since 15.35s ago] ()
+base.py [LINE:1091] #INFO     [2024-02-05 12:58:23,020]  BEGIN (implicit)
+base.py [LINE:1901] #INFO     [2024-02-05 12:58:23,021]  SELECT "Applications".app_id, "Applications".user_id, "Applications".status, "Applications".tg_first_name, "Applications".tg_last_name, "Applications".famils, "Applications".username, "Applications".phone, "Applications".magazin, "Applications".text_app, "Applications".time_create_app, "Applications".reply_text_admin, "Applications".by_admin, "Applications".created_at, "Applications".updated_at 
+FROM "Applications" ORDER BY "Applications".app_id
+base.py [LINE:1906] #INFO     [2024-02-05 12:58:23,022]  [cached since 16.79s ago] ()
+base.py [LINE:1091] #INFO     [2024-02-05 12:58:24,392]  BEGIN (implicit)
+base.py [LINE:1901] #INFO     [2024-02-05 12:58:24,392]  SELECT "Applications".app_id, "Applications".user_id, "Applications".status, "Applications".tg_first_name, "Applications".tg_last_name, "Applications".famils, "Applications".username, "Applications".phone, "Applications".magazin, "Applications".text_app, "Applications".time_create_app, "Applications".reply_text_admin, "Applications".by_admin, "Applications".created_at, "Applications".updated_at 
+FROM "Applications" ORDER BY "Applications".app_id
+base.py [LINE:1906] #INFO     [2024-02-05 12:58:24,393]  [cached since 18.16s ago] ()
+base.py [LINE:1091] #INFO     [2024-02-05 12:59:35,231]  BEGIN (implicit)
+base.py [LINE:1901] #INFO     [2024-02-05 12:59:35,232]  SELECT registrations.user_id, registrations.tg_first_name, registrations.tg_last_name, registrations.famils, registrations.username, registrations.phone, registrations.magazin, registrations.status, registrations.access, registrations.reason, registrations.created_at, registrations.updated_at 
+FROM registrations 
+WHERE registrations.user_id = $1::BIGINT
+base.py [LINE:1906] #INFO     [2024-02-05 12:59:35,233]  [cached since 867.1s ago] (622836592,)
+base.py [LINE:1901] #INFO     [2024-02-05 12:59:35,238]  SELECT registrations.user_id, registrations.tg_first_name, registrations.tg_last_name, registrations.famils, registrations.username, registrations.phone, registrations.magazin, registrations.status, registrations.access, registrations.reason, registrations.created_at, registrations.updated_at 
+FROM registrations 
+WHERE registrations.user_id = $1::BIGINT AND registrations.status = $2::VARCHAR
+base.py [LINE:1906] #INFO     [2024-02-05 12:59:35,239]  [cached since 867.1s ago] (622836592, 'active')
+errors_handler.py [LINE:67] #ERROR    [2024-02-05 12:59:36,573]  Update: {"update_id": 659977278, "callback_query": {"id": "2675062796332109997", "from": {"id": 622836592, "is_bot": false, "first_name": "ArchieWh1te", "username": "archiewh1te", "language_code": "ru"}, "message": {"message_id": 9443, "from": {"id": 6963064831, "is_bot": true, "first_name": "Testing bot", "username": "archiewhitebot_bot"}, "chat": {"id": 622836592, "first_name": "ArchieWh1te", "username": "archiewh1te", "type": "private"}, "date": 1707137975, "text": "Приветствую тебя @ArchieWh1te!\n✅ Вы уже зарегистрированы!\nВы попали в тех.поддержку 🛠\nЧтобы начать нажмите кнопку ✉Задать вопрос", "entities": [{"type": "text_mention", "offset": 18, "length": 11, "user": {"id": 622836592, "is_bot": false, "first_name": "ArchieWh1te", "username": "archiewh1te", "language_code": "ru"}}, {"type": "bold", "offset": 40, "length": 17}, {"type": "bold", "offset": 70, "length": 13}, {"type": "bold", "offset": 115, "length": 14}], "reply_markup": {"inline_keyboard": [[{"text": "✉ Задать вопрос", "callback_data": "start_question"}]]}}, "chat_instance": "-6307590553760255059", "data": "start_question"}} 
+Exception: [Errno 2] No such file or directory: 'logs/server/start_question'
+Traceback (most recent call last):
+  File "C:\Users\archiewh1te\AppData\Local\Programs\Python\Python310\lib\site-packages\aiogram\dispatcher\dispatcher.py", line 284, in process_update
+    return await self.callback_query_handlers.notify(update.callback_query)
+  File "C:\Users\archiewh1te\AppData\Local\Programs\Python\Python310\lib\site-packages\aiogram\dispatcher\handler.py", line 117, in notify
+    response = await handler_obj.handler(*args, **partial_data)
+  File "C:\Users\archiewh1te\PycharmProjects\support_bot_aiogram_2_SQLAlchemy\handlers\admins\admin_panel\download_logs.py", line 128, in download_logs_server
+    logs_file = InputFile(f'logs/server/{call.data}')
+  File "C:\Users\archiewh1te\AppData\Local\Programs\Python\Python310\lib\site-packages\aiogram\types\input_file.py", line 40, in __init__
+    self._file = open(path_or_bytesio, 'rb')
+FileNotFoundError: [Errno 2] No such file or directory: 'logs/server/start_question'
+dispatcher.py [LINE:436] #INFO     [2024-02-05 13:05:15,963]  Stop polling...
+executor.py [LINE:329] #WARNING  [2024-02-05 13:05:15,964]  Goodbye!
+executor.py [LINE:362] #INFO     [2024-02-05 13:05:20,029]  Bot: Testing bot [@archiewhitebot_bot]
+base.py [LINE:1901] #INFO     [2024-02-05 13:05:20,239]  select pg_catalog.version()
+base.py [LINE:1906] #INFO     [2024-02-05 13:05:20,241]  [raw sql] ()
+base.py [LINE:1901] #INFO     [2024-02-05 13:05:20,244]  select current_schema()
+base.py [LINE:1906] #INFO     [2024-02-05 13:05:20,245]  [raw sql] ()
+base.py [LINE:1901] #INFO     [2024-02-05 13:05:20,248]  show standard_conforming_strings
+base.py [LINE:1906] #INFO     [2024-02-05 13:05:20,249]  [raw sql] ()
+base.py [LINE:1091] #INFO     [2024-02-05 13:05:20,252]  BEGIN (implicit)
+base.py [LINE:1901] #INFO     [2024-02-05 13:05:20,256]  SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+base.py [LINE:1906] #INFO     [2024-02-05 13:05:20,258]  [generated in 0.00147s] ('admins', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+base.py [LINE:1901] #INFO     [2024-02-05 13:05:20,270]  SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+base.py [LINE:1906] #INFO     [2024-02-05 13:05:20,272]  [cached since 0.01545s ago] ('registrations', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+base.py [LINE:1901] #INFO     [2024-02-05 13:05:20,274]  SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+base.py [LINE:1906] #INFO     [2024-02-05 13:05:20,275]  [cached since 0.01862s ago] ('Applications', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+base.py [LINE:1901] #INFO     [2024-02-05 13:05:20,277]  SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+base.py [LINE:1906] #INFO     [2024-02-05 13:05:20,279]  [cached since 0.02228s ago] ('shops', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+base.py [LINE:1134] #INFO     [2024-02-05 13:05:20,281]  COMMIT
+dispatcher.py [LINE:359] #INFO     [2024-02-05 13:05:20,637]  Start polling.
+errors_handler.py [LINE:67] #ERROR    [2024-02-05 13:05:24,639]  Update: {"update_id": 659977279, "callback_query": {"id": "2675062794692940381", "from": {"id": 622836592, "is_bot": false, "first_name": "ArchieWh1te", "username": "archiewh1te", "language_code": "ru"}, "message": {"message_id": 9443, "from": {"id": 6963064831, "is_bot": true, "first_name": "Testing bot", "username": "archiewhitebot_bot"}, "chat": {"id": 622836592, "first_name": "ArchieWh1te", "username": "archiewh1te", "type": "private"}, "date": 1707137975, "text": "Приветствую тебя @ArchieWh1te!\n✅ Вы уже зарегистрированы!\nВы попали в тех.поддержку 🛠\nЧтобы начать нажмите кнопку ✉Задать вопрос", "entities": [{"type": "text_mention", "offset": 18, "length": 11, "user": {"id": 622836592, "is_bot": false, "first_name": "ArchieWh1te", "username": "archiewh1te", "language_code": "ru"}}, {"type": "bold", "offset": 40, "length": 17}, {"type": "bold", "offset": 70, "length": 13}, {"type": "bold", "offset": 115, "length": 14}], "reply_markup": {"inline_keyboard": [[{"text": "✉ Задать вопрос", "callback_data": "start_question"}]]}}, "chat_instance": "-6307590553760255059", "data": "start_question"}} 
+Exception: [Errno 2] No such file or directory: 'logs/server/start_question'
+Traceback (most recent call last):
+  File "C:\Users\archiewh1te\AppData\Local\Programs\Python\Python310\lib\site-packages\aiogram\dispatcher\dispatcher.py", line 284, in process_update
+    return await self.callback_query_handlers.notify(update.callback_query)
+  File "C:\Users\archiewh1te\AppData\Local\Programs\Python\Python310\lib\site-packages\aiogram\dispatcher\handler.py", line 117, in notify
+    response = await handler_obj.handler(*args, **partial_data)
+  File "C:\Users\archiewh1te\PycharmProjects\support_bot_aiogram_2_SQLAlchemy\handlers\admins\admin_panel\download_logs.py", line 128, in download_logs_server
+    logs_file = InputFile(f'logs/server/{call.data}')
+  File "C:\Users\archiewh1te\AppData\Local\Programs\Python\Python310\lib\site-packages\aiogram\types\input_file.py", line 40, in __init__
+    self._file = open(path_or_bytesio, 'rb')
+FileNotFoundError: [Errno 2] No such file or directory: 'logs/server/start_question'
+base_events.py [LINE:1729] #ERROR    [2024-02-05 13:11:57,199]  Task exception was never retrieved
+future: <Task finished name='Task-10' coro=<Dispatcher._process_polling_updates() done, defined at C:\Users\archiewh1te\AppData\Local\Programs\Python\Python310\lib\site-packages\aiogram\dispatcher\dispatcher.py:410> exception=FileNotFoundError(2, 'No such file or directory')>
+Traceback (most recent call last):
+  File "C:\Users\archiewh1te\AppData\Local\Programs\Python\Python310\lib\site-packages\aiogram\dispatcher\dispatcher.py", line 418, in _process_polling_updates
+    for responses in itertools.chain.from_iterable(await self.process_updates(updates, fast)):
+  File "C:\Users\archiewh1te\AppData\Local\Programs\Python\Python310\lib\site-packages\aiogram\dispatcher\dispatcher.py", line 236, in process_updates
+    return await asyncio.gather(*tasks)
+  File "C:\Users\archiewh1te\AppData\Local\Programs\Python\Python310\lib\site-packages\aiogram\dispatcher\handler.py", line 117, in notify
+    response = await handler_obj.handler(*args, **partial_data)
+  File "C:\Users\archiewh1te\AppData\Local\Programs\Python\Python310\lib\site-packages\aiogram\dispatcher\dispatcher.py", line 284, in process_update
+    return await self.callback_query_handlers.notify(update.callback_query)
+  File "C:\Users\archiewh1te\AppData\Local\Programs\Python\Python310\lib\site-packages\aiogram\dispatcher\handler.py", line 117, in notify
+    response = await handler_obj.handler(*args, **partial_data)
+  File "C:\Users\archiewh1te\PycharmProjects\support_bot_aiogram_2_SQLAlchemy\handlers\admins\admin_panel\download_logs.py", line 128, in download_logs_server
+    logs_file = InputFile(f'logs/server/{call.data}')
+  File "C:\Users\archiewh1te\AppData\Local\Programs\Python\Python310\lib\site-packages\aiogram\types\input_file.py", line 40, in __init__
+    self._file = open(path_or_bytesio, 'rb')
+FileNotFoundError: [Errno 2] No such file or directory: 'logs/server/start_question'
+errors_handler.py [LINE:67] #ERROR    [2024-02-05 13:11:57,348]  Update: {"update_id": 659977280, "callback_query": {"id": "2675062795136876735", "from": {"id": 622836592, "is_bot": false, "first_name": "ArchieWh1te", "username": "archiewh1te", "language_code": "ru"}, "message": {"message_id": 9443, "from": {"id": 6963064831, "is_bot": true, "first_name": "Testing bot", "username": "archiewhitebot_bot"}, "chat": {"id": 622836592, "first_name": "ArchieWh1te", "username": "archiewh1te", "type": "private"}, "date": 1707137975, "text": "Приветствую тебя @ArchieWh1te!\n✅ Вы уже зарегистрированы!\nВы попали в тех.поддержку 🛠\nЧтобы начать нажмите кнопку ✉Задать вопрос", "entities": [{"type": "text_mention", "offset": 18, "length": 11, "user": {"id": 622836592, "is_bot": false, "first_name": "ArchieWh1te", "username": "archiewh1te", "language_code": "ru"}}, {"type": "bold", "offset": 40, "length": 17}, {"type": "bold", "offset": 70, "length": 13}, {"type": "bold", "offset": 115, "length": 14}], "reply_markup": {"inline_keyboard": [[{"text": "✉ Задать вопрос", "callback_data": "start_question"}]]}}, "chat_instance": "-6307590553760255059", "data": "start_question"}} 
+Exception: [Errno 2] No such file or directory: 'logs/server/start_question'
+Traceback (most recent call last):
+  File "C:\Users\archiewh1te\AppData\Local\Programs\Python\Python310\lib\site-packages\aiogram\dispatcher\dispatcher.py", line 284, in process_update
+    return await self.callback_query_handlers.notify(update.callback_query)
+  File "C:\Users\archiewh1te\AppData\Local\Programs\Python\Python310\lib\site-packages\aiogram\dispatcher\handler.py", line 117, in notify
+    response = await handler_obj.handler(*args, **partial_data)
+  File "C:\Users\archiewh1te\PycharmProjects\support_bot_aiogram_2_SQLAlchemy\handlers\admins\admin_panel\download_logs.py", line 128, in download_logs_server
+    logs_file = InputFile(f'logs/server/{call.data}')
+  File "C:\Users\archiewh1te\AppData\Local\Programs\Python\Python310\lib\site-packages\aiogram\types\input_file.py", line 40, in __init__
+    self._file = open(path_or_bytesio, 'rb')
+FileNotFoundError: [Errno 2] No such file or directory: 'logs/server/start_question'
+dispatcher.py [LINE:436] #INFO     [2024-02-05 13:16:31,052]  Stop polling...
+executor.py [LINE:329] #WARNING  [2024-02-05 13:16:31,054]  Goodbye!
+executor.py [LINE:362] #INFO     [2024-02-05 13:16:34,490]  Bot: Testing bot [@archiewhitebot_bot]
+base.py [LINE:1901] #INFO     [2024-02-05 13:16:34,698]  select pg_catalog.version()
+base.py [LINE:1906] #INFO     [2024-02-05 13:16:34,699]  [raw sql] ()
+base.py [LINE:1901] #INFO     [2024-02-05 13:16:34,702]  select current_schema()
+base.py [LINE:1906] #INFO     [2024-02-05 13:16:34,703]  [raw sql] ()
+base.py [LINE:1901] #INFO     [2024-02-05 13:16:34,705]  show standard_conforming_strings
+base.py [LINE:1906] #INFO     [2024-02-05 13:16:34,707]  [raw sql] ()
+base.py [LINE:1091] #INFO     [2024-02-05 13:16:34,709]  BEGIN (implicit)
+base.py [LINE:1901] #INFO     [2024-02-05 13:16:34,714]  SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+base.py [LINE:1906] #INFO     [2024-02-05 13:16:34,715]  [generated in 0.00138s] ('admins', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+base.py [LINE:1901] #INFO     [2024-02-05 13:16:34,726]  SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+base.py [LINE:1906] #INFO     [2024-02-05 13:16:34,728]  [cached since 0.0136s ago] ('registrations', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+base.py [LINE:1901] #INFO     [2024-02-05 13:16:34,730]  SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+base.py [LINE:1906] #INFO     [2024-02-05 13:16:34,731]  [cached since 0.01694s ago] ('Applications', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+base.py [LINE:1901] #INFO     [2024-02-05 13:16:34,733]  SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+base.py [LINE:1906] #INFO     [2024-02-05 13:16:34,734]  [cached since 0.02041s ago] ('shops', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+base.py [LINE:1134] #INFO     [2024-02-05 13:16:34,736]  COMMIT
+dispatcher.py [LINE:359] #INFO     [2024-02-05 13:16:35,163]  Start polling.
+base.py [LINE:1091] #INFO     [2024-02-05 13:16:39,764]  BEGIN (implicit)
+base.py [LINE:1901] #INFO     [2024-02-05 13:16:39,771]  SELECT registrations.user_id, registrations.tg_first_name, registrations.tg_last_name, registrations.famils, registrations.username, registrations.phone, registrations.magazin, registrations.status, registrations.access, registrations.reason, registrations.created_at, registrations.updated_at 
+FROM registrations 
+WHERE registrations.user_id = $1::BIGINT AND registrations.status = $2::VARCHAR
+base.py [LINE:1906] #INFO     [2024-02-05 13:16:39,772]  [generated in 0.00142s] (622836592, 'active')
+base.py [LINE:1091] #INFO     [2024-02-05 13:16:44,947]  BEGIN (implicit)
+base.py [LINE:1901] #INFO     [2024-02-05 13:16:44,949]  SELECT registrations.user_id, registrations.tg_first_name, registrations.tg_last_name, registrations.famils, registrations.username, registrations.phone, registrations.magazin, registrations.status, registrations.access, registrations.reason, registrations.created_at, registrations.updated_at 
+FROM registrations 
+WHERE registrations.user_id = $1::BIGINT
+base.py [LINE:1906] #INFO     [2024-02-05 13:16:44,950]  [generated in 0.00147s] (622836592,)
+base.py [LINE:1091] #INFO     [2024-02-05 13:16:56,599]  BEGIN (implicit)
+base.py [LINE:1901] #INFO     [2024-02-05 13:16:56,602]  SELECT admins.user_id, admins.first_name, admins.last_name, admins.user_name, admins.status, admins.flag, admins.access, admins.created_at, admins.updated_at 
+FROM admins 
+WHERE admins.user_id = $1::BIGINT AND admins.flag = $2::VARCHAR
+base.py [LINE:1906] #INFO     [2024-02-05 13:16:56,603]  [generated in 0.00131s] (622836592, 'admin')
+dispatcher.py [LINE:436] #INFO     [2024-02-05 13:17:26,290]  Stop polling...
+executor.py [LINE:329] #WARNING  [2024-02-05 13:17:26,292]  Goodbye!
+executor.py [LINE:362] #INFO     [2024-02-05 13:17:29,878]  Bot: Testing bot [@archiewhitebot_bot]
+base.py [LINE:1901] #INFO     [2024-02-05 13:17:30,092]  select pg_catalog.version()
+base.py [LINE:1906] #INFO     [2024-02-05 13:17:30,094]  [raw sql] ()
+base.py [LINE:1901] #INFO     [2024-02-05 13:17:30,098]  select current_schema()
+base.py [LINE:1906] #INFO     [2024-02-05 13:17:30,099]  [raw sql] ()
+base.py [LINE:1901] #INFO     [2024-02-05 13:17:30,102]  show standard_conforming_strings
+base.py [LINE:1906] #INFO     [2024-02-05 13:17:30,103]  [raw sql] ()
+base.py [LINE:1091] #INFO     [2024-02-05 13:17:30,106]  BEGIN (implicit)
+base.py [LINE:1901] #INFO     [2024-02-05 13:17:30,112]  SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+base.py [LINE:1906] #INFO     [2024-02-05 13:17:30,113]  [generated in 0.00143s] ('admins', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+base.py [LINE:1901] #INFO     [2024-02-05 13:17:30,127]  SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+base.py [LINE:1906] #INFO     [2024-02-05 13:17:30,129]  [cached since 0.0174s ago] ('registrations', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+base.py [LINE:1901] #INFO     [2024-02-05 13:17:30,131]  SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+base.py [LINE:1906] #INFO     [2024-02-05 13:17:30,132]  [cached since 0.02062s ago] ('Applications', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+base.py [LINE:1901] #INFO     [2024-02-05 13:17:30,134]  SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+base.py [LINE:1906] #INFO     [2024-02-05 13:17:30,136]  [cached since 0.02457s ago] ('shops', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+base.py [LINE:1134] #INFO     [2024-02-05 13:17:30,139]  COMMIT
+dispatcher.py [LINE:359] #INFO     [2024-02-05 13:17:30,443]  Start polling.
+base.py [LINE:1091] #INFO     [2024-02-05 13:17:34,980]  BEGIN (implicit)
+base.py [LINE:1901] #INFO     [2024-02-05 13:17:34,987]  SELECT admins.user_id, admins.first_name, admins.last_name, admins.user_name, admins.status, admins.flag, admins.access, admins.created_at, admins.updated_at 
+FROM admins 
+WHERE admins.user_id = $1::BIGINT AND admins.flag = $2::VARCHAR
+base.py [LINE:1906] #INFO     [2024-02-05 13:17:34,988]  [generated in 0.00155s] (622836592, 'admin')
+base.py [LINE:1091] #INFO     [2024-02-05 13:17:40,582]  BEGIN (implicit)
+base.py [LINE:1901] #INFO     [2024-02-05 13:17:40,585]  SELECT registrations.user_id, registrations.tg_first_name, registrations.tg_last_name, registrations.famils, registrations.username, registrations.phone, registrations.magazin, registrations.status, registrations.access, registrations.reason, registrations.created_at, registrations.updated_at 
+FROM registrations 
+WHERE registrations.user_id = $1::BIGINT
+base.py [LINE:1906] #INFO     [2024-02-05 13:17:40,587]  [generated in 0.00148s] (622836592,)
+base.py [LINE:1901] #INFO     [2024-02-05 13:17:40,593]  SELECT registrations.user_id, registrations.tg_first_name, registrations.tg_last_name, registrations.famils, registrations.username, registrations.phone, registrations.magazin, registrations.status, registrations.access, registrations.reason, registrations.created_at, registrations.updated_at 
+FROM registrations 
+WHERE registrations.user_id = $1::BIGINT AND registrations.status = $2::VARCHAR
+base.py [LINE:1906] #INFO     [2024-02-05 13:17:40,595]  [generated in 0.00150s] (622836592, 'active')
+errors_handler.py [LINE:67] #ERROR    [2024-02-05 13:17:41,881]  Update: {"update_id": 659977292, "callback_query": {"id": "2675062793847911215", "from": {"id": 622836592, "is_bot": false, "first_name": "ArchieWh1te", "username": "archiewh1te", "language_code": "ru"}, "message": {"message_id": 9456, "from": {"id": 6963064831, "is_bot": true, "first_name": "Testing bot", "username": "archiewhitebot_bot"}, "chat": {"id": 622836592, "first_name": "ArchieWh1te", "username": "archiewh1te", "type": "private"}, "date": 1707139060, "text": "Приветствую тебя @ArchieWh1te!\n✅ Вы уже зарегистрированы!\nВы попали в тех.поддержку 🛠\nЧтобы начать нажмите кнопку ✉Задать вопрос", "entities": [{"type": "text_mention", "offset": 18, "length": 11, "user": {"id": 622836592, "is_bot": false, "first_name": "ArchieWh1te", "username": "archiewh1te", "language_code": "ru"}}, {"type": "bold", "offset": 40, "length": 17}, {"type": "bold", "offset": 70, "length": 13}, {"type": "bold", "offset": 115, "length": 14}], "reply_markup": {"inline_keyboard": [[{"text": "✉ Задать вопрос", "callback_data": "start_question"}]]}}, "chat_instance": "-6307590553760255059", "data": "start_question"}} 
+Exception: [Errno 2] No such file or directory: 'logs/server/start_question'
+Traceback (most recent call last):
+  File "C:\Users\archiewh1te\AppData\Local\Programs\Python\Python310\lib\site-packages\aiogram\dispatcher\dispatcher.py", line 284, in process_update
+    return await self.callback_query_handlers.notify(update.callback_query)
+  File "C:\Users\archiewh1te\AppData\Local\Programs\Python\Python310\lib\site-packages\aiogram\dispatcher\handler.py", line 117, in notify
+    response = await handler_obj.handler(*args, **partial_data)
+  File "C:\Users\archiewh1te\PycharmProjects\support_bot_aiogram_2_SQLAlchemy\handlers\admins\admin_panel\download_logs.py", line 128, in download_logs_server
+    logs_file = InputFile(f'logs/server/{call.data}')
+  File "C:\Users\archiewh1te\AppData\Local\Programs\Python\Python310\lib\site-packages\aiogram\types\input_file.py", line 40, in __init__
+    self._file = open(path_or_bytesio, 'rb')
+FileNotFoundError: [Errno 2] No such file or directory: 'logs/server/start_question'
+dispatcher.py [LINE:436] #INFO     [2024-02-05 13:18:32,606]  Stop polling...
+executor.py [LINE:329] #WARNING  [2024-02-05 13:18:32,608]  Goodbye!
+executor.py [LINE:362] #INFO     [2024-02-05 13:18:35,993]  Bot: Testing bot [@archiewhitebot_bot]
+base.py [LINE:1901] #INFO     [2024-02-05 13:18:36,205]  select pg_catalog.version()
+base.py [LINE:1906] #INFO     [2024-02-05 13:18:36,207]  [raw sql] ()
+base.py [LINE:1901] #INFO     [2024-02-05 13:18:36,210]  select current_schema()
+base.py [LINE:1906] #INFO     [2024-02-05 13:18:36,211]  [raw sql] ()
+base.py [LINE:1901] #INFO     [2024-02-05 13:18:36,213]  show standard_conforming_strings
+base.py [LINE:1906] #INFO     [2024-02-05 13:18:36,214]  [raw sql] ()
+base.py [LINE:1091] #INFO     [2024-02-05 13:18:36,217]  BEGIN (implicit)
+base.py [LINE:1901] #INFO     [2024-02-05 13:18:36,221]  SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+base.py [LINE:1906] #INFO     [2024-02-05 13:18:36,223]  [generated in 0.00151s] ('admins', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+base.py [LINE:1901] #INFO     [2024-02-05 13:18:36,235]  SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+base.py [LINE:1906] #INFO     [2024-02-05 13:18:36,236]  [cached since 0.01473s ago] ('registrations', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+base.py [LINE:1901] #INFO     [2024-02-05 13:18:36,238]  SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+base.py [LINE:1906] #INFO     [2024-02-05 13:18:36,239]  [cached since 0.01796s ago] ('Applications', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+base.py [LINE:1901] #INFO     [2024-02-05 13:18:36,241]  SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+base.py [LINE:1906] #INFO     [2024-02-05 13:18:36,242]  [cached since 0.02107s ago] ('shops', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+base.py [LINE:1134] #INFO     [2024-02-05 13:18:36,244]  COMMIT
+dispatcher.py [LINE:359] #INFO     [2024-02-05 13:18:36,579]  Start polling.
+base.py [LINE:1091] #INFO     [2024-02-05 13:18:40,816]  BEGIN (implicit)
+base.py [LINE:1901] #INFO     [2024-02-05 13:18:40,823]  SELECT admins.user_id, admins.first_name, admins.last_name, admins.user_name, admins.status, admins.flag, admins.access, admins.created_at, admins.updated_at 
+FROM admins 
+WHERE admins.user_id = $1::BIGINT AND admins.flag = $2::VARCHAR
+base.py [LINE:1906] #INFO     [2024-02-05 13:18:40,824]  [generated in 0.00139s] (622836592, 'admin')
+base.py [LINE:1091] #INFO     [2024-02-05 13:18:48,762]  BEGIN (implicit)
+base.py [LINE:1901] #INFO     [2024-02-05 13:18:48,765]  SELECT registrations.user_id, registrations.tg_first_name, registrations.tg_last_name, registrations.famils, registrations.username, registrations.phone, registrations.magazin, registrations.status, registrations.access, registrations.reason, registrations.created_at, registrations.updated_at 
+FROM registrations 
+WHERE registrations.user_id = $1::BIGINT AND registrations.status = $2::VARCHAR
+base.py [LINE:1906] #INFO     [2024-02-05 13:18:48,766]  [generated in 0.00121s] (622836592, 'active')
+base.py [LINE:1091] #INFO     [2024-02-05 13:18:50,711]  BEGIN (implicit)
+base.py [LINE:1901] #INFO     [2024-02-05 13:18:50,714]  SELECT registrations.user_id, registrations.tg_first_name, registrations.tg_last_name, registrations.famils, registrations.username, registrations.phone, registrations.magazin, registrations.status, registrations.access, registrations.reason, registrations.created_at, registrations.updated_at 
+FROM registrations 
+WHERE registrations.user_id = $1::BIGINT
+base.py [LINE:1906] #INFO     [2024-02-05 13:18:50,715]  [generated in 0.00122s] (622836592,)
+dispatcher.py [LINE:436] #INFO     [2024-02-05 13:21:10,825]  Stop polling...
+executor.py [LINE:329] #WARNING  [2024-02-05 13:21:10,827]  Goodbye!
+executor.py [LINE:362] #INFO     [2024-02-05 13:21:13,983]  Bot: Testing bot [@archiewhitebot_bot]
+base.py [LINE:1901] #INFO     [2024-02-05 13:21:14,186]  select pg_catalog.version()
+base.py [LINE:1906] #INFO     [2024-02-05 13:21:14,188]  [raw sql] ()
+base.py [LINE:1901] #INFO     [2024-02-05 13:21:14,191]  select current_schema()
+base.py [LINE:1906] #INFO     [2024-02-05 13:21:14,193]  [raw sql] ()
+base.py [LINE:1901] #INFO     [2024-02-05 13:21:14,196]  show standard_conforming_strings
+base.py [LINE:1906] #INFO     [2024-02-05 13:21:14,197]  [raw sql] ()
+base.py [LINE:1091] #INFO     [2024-02-05 13:21:14,199]  BEGIN (implicit)
+base.py [LINE:1901] #INFO     [2024-02-05 13:21:14,204]  SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+base.py [LINE:1906] #INFO     [2024-02-05 13:21:14,206]  [generated in 0.00155s] ('admins', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+base.py [LINE:1901] #INFO     [2024-02-05 13:21:14,217]  SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+base.py [LINE:1906] #INFO     [2024-02-05 13:21:14,218]  [cached since 0.01427s ago] ('registrations', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+base.py [LINE:1901] #INFO     [2024-02-05 13:21:14,220]  SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+base.py [LINE:1906] #INFO     [2024-02-05 13:21:14,221]  [cached since 0.0174s ago] ('Applications', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+base.py [LINE:1901] #INFO     [2024-02-05 13:21:14,224]  SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+base.py [LINE:1906] #INFO     [2024-02-05 13:21:14,225]  [cached since 0.02092s ago] ('shops', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+base.py [LINE:1134] #INFO     [2024-02-05 13:21:14,227]  COMMIT
+dispatcher.py [LINE:359] #INFO     [2024-02-05 13:21:14,521]  Start polling.
+base.py [LINE:1091] #INFO     [2024-02-05 13:21:20,831]  BEGIN (implicit)
+base.py [LINE:1901] #INFO     [2024-02-05 13:21:20,838]  SELECT admins.user_id, admins.first_name, admins.last_name, admins.user_name, admins.status, admins.flag, admins.access, admins.created_at, admins.updated_at 
+FROM admins 
+WHERE admins.user_id = $1::BIGINT AND admins.flag = $2::VARCHAR
+base.py [LINE:1906] #INFO     [2024-02-05 13:21:20,839]  [generated in 0.00155s] (622836592, 'admin')
+base.py [LINE:1091] #INFO     [2024-02-05 13:21:40,127]  BEGIN (implicit)
+base.py [LINE:1901] #INFO     [2024-02-05 13:21:40,130]  SELECT registrations.user_id, registrations.tg_first_name, registrations.tg_last_name, registrations.famils, registrations.username, registrations.phone, registrations.magazin, registrations.status, registrations.access, registrations.reason, registrations.created_at, registrations.updated_at 
+FROM registrations 
+WHERE registrations.user_id = $1::BIGINT
+base.py [LINE:1906] #INFO     [2024-02-05 13:21:40,131]  [generated in 0.00126s] (622836592,)
+base.py [LINE:1901] #INFO     [2024-02-05 13:21:40,137]  SELECT registrations.user_id, registrations.tg_first_name, registrations.tg_last_name, registrations.famils, registrations.username, registrations.phone, registrations.magazin, registrations.status, registrations.access, registrations.reason, registrations.created_at, registrations.updated_at 
+FROM registrations 
+WHERE registrations.user_id = $1::BIGINT AND registrations.status = $2::VARCHAR
+base.py [LINE:1906] #INFO     [2024-02-05 13:21:40,138]  [generated in 0.00152s] (622836592, 'active')
+base.py [LINE:1091] #INFO     [2024-02-05 13:21:41,891]  BEGIN (implicit)
+base.py [LINE:1901] #INFO     [2024-02-05 13:21:41,892]  SELECT registrations.user_id, registrations.tg_first_name, registrations.tg_last_name, registrations.famils, registrations.username, registrations.phone, registrations.magazin, registrations.status, registrations.access, registrations.reason, registrations.created_at, registrations.updated_at 
+FROM registrations 
+WHERE registrations.user_id = $1::BIGINT AND registrations.status = $2::VARCHAR
+base.py [LINE:1906] #INFO     [2024-02-05 13:21:41,893]  [cached since 1.756s ago] (622836592, 'active')
+base.py [LINE:1091] #INFO     [2024-02-05 13:21:43,767]  BEGIN (implicit)
+base.py [LINE:1901] #INFO     [2024-02-05 13:21:43,768]  SELECT registrations.user_id, registrations.tg_first_name, registrations.tg_last_name, registrations.famils, registrations.username, registrations.phone, registrations.magazin, registrations.status, registrations.access, registrations.reason, registrations.created_at, registrations.updated_at 
+FROM registrations 
+WHERE registrations.user_id = $1::BIGINT
+base.py [LINE:1906] #INFO     [2024-02-05 13:21:43,770]  [cached since 3.64s ago] (622836592,)
+dispatcher.py [LINE:436] #INFO     [2024-02-05 13:22:31,784]  Stop polling...
+executor.py [LINE:329] #WARNING  [2024-02-05 13:22:31,786]  Goodbye!
+executor.py [LINE:362] #INFO     [2024-02-05 13:22:34,997]  Bot: Testing bot [@archiewhitebot_bot]
+base.py [LINE:1901] #INFO     [2024-02-05 13:22:35,193]  select pg_catalog.version()
+base.py [LINE:1906] #INFO     [2024-02-05 13:22:35,195]  [raw sql] ()
+base.py [LINE:1901] #INFO     [2024-02-05 13:22:35,198]  select current_schema()
+base.py [LINE:1906] #INFO     [2024-02-05 13:22:35,199]  [raw sql] ()
+base.py [LINE:1901] #INFO     [2024-02-05 13:22:35,202]  show standard_conforming_strings
+base.py [LINE:1906] #INFO     [2024-02-05 13:22:35,203]  [raw sql] ()
+base.py [LINE:1091] #INFO     [2024-02-05 13:22:35,205]  BEGIN (implicit)
+base.py [LINE:1901] #INFO     [2024-02-05 13:22:35,211]  SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+base.py [LINE:1906] #INFO     [2024-02-05 13:22:35,212]  [generated in 0.00145s] ('admins', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+base.py [LINE:1901] #INFO     [2024-02-05 13:22:35,223]  SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+base.py [LINE:1906] #INFO     [2024-02-05 13:22:35,224]  [cached since 0.014s ago] ('registrations', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+base.py [LINE:1901] #INFO     [2024-02-05 13:22:35,226]  SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+base.py [LINE:1906] #INFO     [2024-02-05 13:22:35,228]  [cached since 0.01714s ago] ('Applications', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+base.py [LINE:1901] #INFO     [2024-02-05 13:22:35,230]  SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+base.py [LINE:1906] #INFO     [2024-02-05 13:22:35,231]  [cached since 0.02072s ago] ('shops', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+base.py [LINE:1134] #INFO     [2024-02-05 13:22:35,233]  COMMIT
+dispatcher.py [LINE:359] #INFO     [2024-02-05 13:22:35,654]  Start polling.
+base.py [LINE:1091] #INFO     [2024-02-05 13:22:37,334]  BEGIN (implicit)
+base.py [LINE:1901] #INFO     [2024-02-05 13:22:37,341]  SELECT registrations.user_id, registrations.tg_first_name, registrations.tg_last_name, registrations.famils, registrations.username, registrations.phone, registrations.magazin, registrations.status, registrations.access, registrations.reason, registrations.created_at, registrations.updated_at 
+FROM registrations 
+WHERE registrations.user_id = $1::BIGINT
+base.py [LINE:1906] #INFO     [2024-02-05 13:22:37,343]  [generated in 0.00158s] (622836592,)
+base.py [LINE:1901] #INFO     [2024-02-05 13:22:37,349]  SELECT registrations.user_id, registrations.tg_first_name, registrations.tg_last_name, registrations.famils, registrations.username, registrations.phone, registrations.magazin, registrations.status, registrations.access, registrations.reason, registrations.created_at, registrations.updated_at 
+FROM registrations 
+WHERE registrations.user_id = $1::BIGINT AND registrations.status = $2::VARCHAR
+base.py [LINE:1906] #INFO     [2024-02-05 13:22:37,351]  [generated in 0.00133s] (622836592, 'active')
+base.py [LINE:1091] #INFO     [2024-02-05 13:22:42,917]  BEGIN (implicit)
+base.py [LINE:1901] #INFO     [2024-02-05 13:22:42,920]  SELECT admins.user_id, admins.first_name, admins.last_name, admins.user_name, admins.status, admins.flag, admins.access, admins.created_at, admins.updated_at 
+FROM admins 
+WHERE admins.user_id = $1::BIGINT AND admins.flag = $2::VARCHAR
+base.py [LINE:1906] #INFO     [2024-02-05 13:22:42,921]  [generated in 0.00134s] (622836592, 'admin')
+dispatcher.py [LINE:436] #INFO     [2024-02-05 13:24:02,743]  Stop polling...
+executor.py [LINE:329] #WARNING  [2024-02-05 13:24:02,745]  Goodbye!
+executor.py [LINE:362] #INFO     [2024-02-05 13:24:05,965]  Bot: Testing bot [@archiewhitebot_bot]
+base.py [LINE:1901] #INFO     [2024-02-05 13:24:06,165]  select pg_catalog.version()
+base.py [LINE:1906] #INFO     [2024-02-05 13:24:06,166]  [raw sql] ()
+base.py [LINE:1901] #INFO     [2024-02-05 13:24:06,169]  select current_schema()
+base.py [LINE:1906] #INFO     [2024-02-05 13:24:06,170]  [raw sql] ()
+base.py [LINE:1901] #INFO     [2024-02-05 13:24:06,173]  show standard_conforming_strings
+base.py [LINE:1906] #INFO     [2024-02-05 13:24:06,174]  [raw sql] ()
+base.py [LINE:1091] #INFO     [2024-02-05 13:24:06,177]  BEGIN (implicit)
+base.py [LINE:1901] #INFO     [2024-02-05 13:24:06,182]  SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+base.py [LINE:1906] #INFO     [2024-02-05 13:24:06,183]  [generated in 0.00146s] ('admins', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+base.py [LINE:1901] #INFO     [2024-02-05 13:24:06,195]  SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+base.py [LINE:1906] #INFO     [2024-02-05 13:24:06,196]  [cached since 0.01481s ago] ('registrations', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+base.py [LINE:1901] #INFO     [2024-02-05 13:24:06,199]  SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+base.py [LINE:1906] #INFO     [2024-02-05 13:24:06,200]  [cached since 0.01875s ago] ('Applications', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+base.py [LINE:1901] #INFO     [2024-02-05 13:24:06,203]  SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+base.py [LINE:1906] #INFO     [2024-02-05 13:24:06,205]  [cached since 0.0229s ago] ('shops', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+base.py [LINE:1134] #INFO     [2024-02-05 13:24:06,207]  COMMIT
+dispatcher.py [LINE:359] #INFO     [2024-02-05 13:24:06,714]  Start polling.
+base.py [LINE:1091] #INFO     [2024-02-05 13:24:17,509]  BEGIN (implicit)
+base.py [LINE:1901] #INFO     [2024-02-05 13:24:17,516]  SELECT admins.user_id, admins.first_name, admins.last_name, admins.user_name, admins.status, admins.flag, admins.access, admins.created_at, admins.updated_at 
+FROM admins 
+WHERE admins.user_id = $1::BIGINT AND admins.flag = $2::VARCHAR
+base.py [LINE:1906] #INFO     [2024-02-05 13:24:17,517]  [generated in 0.00144s] (622836592, 'admin')
+dispatcher.py [LINE:436] #INFO     [2024-02-05 13:55:06,198]  Stop polling...
+executor.py [LINE:329] #WARNING  [2024-02-05 13:55:06,200]  Goodbye!
+executor.py [LINE:362] #INFO     [2024-02-05 13:55:35,076]  Bot: Testing bot [@archiewhitebot_bot]
+base.py [LINE:1901] #INFO     [2024-02-05 13:55:35,328]  select pg_catalog.version()
+base.py [LINE:1906] #INFO     [2024-02-05 13:55:35,329]  [raw sql] ()
+base.py [LINE:1901] #INFO     [2024-02-05 13:55:35,332]  select current_schema()
+base.py [LINE:1906] #INFO     [2024-02-05 13:55:35,333]  [raw sql] ()
+base.py [LINE:1901] #INFO     [2024-02-05 13:55:35,336]  show standard_conforming_strings
+base.py [LINE:1906] #INFO     [2024-02-05 13:55:35,337]  [raw sql] ()
+base.py [LINE:1091] #INFO     [2024-02-05 13:55:35,339]  BEGIN (implicit)
+base.py [LINE:1901] #INFO     [2024-02-05 13:55:35,344]  SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+base.py [LINE:1906] #INFO     [2024-02-05 13:55:35,346]  [generated in 0.00160s] ('admins', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+base.py [LINE:1901] #INFO     [2024-02-05 13:55:35,357]  SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+base.py [LINE:1906] #INFO     [2024-02-05 13:55:35,358]  [cached since 0.01434s ago] ('registrations', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+base.py [LINE:1901] #INFO     [2024-02-05 13:55:35,361]  SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+base.py [LINE:1906] #INFO     [2024-02-05 13:55:35,362]  [cached since 0.01816s ago] ('Applications', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+base.py [LINE:1901] #INFO     [2024-02-05 13:55:35,364]  SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+base.py [LINE:1906] #INFO     [2024-02-05 13:55:35,365]  [cached since 0.02124s ago] ('shops', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+base.py [LINE:1134] #INFO     [2024-02-05 13:55:35,367]  COMMIT
+dispatcher.py [LINE:359] #INFO     [2024-02-05 13:55:35,670]  Start polling.
+base.py [LINE:1091] #INFO     [2024-02-05 13:55:38,418]  BEGIN (implicit)
+base.py [LINE:1901] #INFO     [2024-02-05 13:55:38,424]  SELECT registrations.user_id, registrations.tg_first_name, registrations.tg_last_name, registrations.famils, registrations.username, registrations.phone, registrations.magazin, registrations.status, registrations.access, registrations.reason, registrations.created_at, registrations.updated_at 
+FROM registrations 
+WHERE registrations.user_id = $1::BIGINT
+base.py [LINE:1906] #INFO     [2024-02-05 13:55:38,426]  [generated in 0.00158s] (622836592,)
+base.py [LINE:1901] #INFO     [2024-02-05 13:55:38,433]  SELECT registrations.user_id, registrations.tg_first_name, registrations.tg_last_name, registrations.famils, registrations.username, registrations.phone, registrations.magazin, registrations.status, registrations.access, registrations.reason, registrations.created_at, registrations.updated_at 
+FROM registrations 
+WHERE registrations.user_id = $1::BIGINT AND registrations.status = $2::VARCHAR
+base.py [LINE:1906] #INFO     [2024-02-05 13:55:38,435]  [generated in 0.00139s] (622836592, 'active')
+base.py [LINE:1091] #INFO     [2024-02-05 13:55:40,000]  BEGIN (implicit)
+base.py [LINE:1901] #INFO     [2024-02-05 13:55:40,001]  SELECT registrations.user_id, registrations.tg_first_name, registrations.tg_last_name, registrations.famils, registrations.username, registrations.phone, registrations.magazin, registrations.status, registrations.access, registrations.reason, registrations.created_at, registrations.updated_at 
+FROM registrations 
+WHERE registrations.user_id = $1::BIGINT AND registrations.status = $2::VARCHAR
+base.py [LINE:1906] #INFO     [2024-02-05 13:55:40,003]  [cached since 1.57s ago] (622836592, 'active')
+base.py [LINE:1091] #INFO     [2024-02-05 13:55:41,492]  BEGIN (implicit)
+base.py [LINE:1901] #INFO     [2024-02-05 13:55:41,493]  SELECT registrations.user_id, registrations.tg_first_name, registrations.tg_last_name, registrations.famils, registrations.username, registrations.phone, registrations.magazin, registrations.status, registrations.access, registrations.reason, registrations.created_at, registrations.updated_at 
+FROM registrations 
+WHERE registrations.user_id = $1::BIGINT
+base.py [LINE:1906] #INFO     [2024-02-05 13:55:41,495]  [cached since 3.07s ago] (622836592,)
+base.py [LINE:1091] #INFO     [2024-02-05 13:55:46,533]  BEGIN (implicit)
+base.py [LINE:1901] #INFO     [2024-02-05 13:55:46,536]  SELECT admins.user_id, admins.first_name, admins.last_name, admins.user_name, admins.status, admins.flag, admins.access, admins.created_at, admins.updated_at 
+FROM admins 
+WHERE admins.user_id = $1::BIGINT AND admins.flag = $2::VARCHAR
+base.py [LINE:1906] #INFO     [2024-02-05 13:55:46,537]  [generated in 0.00131s] (622836592, 'admin')
+dispatcher.py [LINE:436] #INFO     [2024-02-05 13:57:48,584]  Stop polling...
+executor.py [LINE:329] #WARNING  [2024-02-05 13:57:48,586]  Goodbye!
+executor.py [LINE:362] #INFO     [2024-02-05 13:57:51,808]  Bot: Testing bot [@archiewhitebot_bot]
+base.py [LINE:1901] #INFO     [2024-02-05 13:57:52,006]  select pg_catalog.version()
+base.py [LINE:1906] #INFO     [2024-02-05 13:57:52,007]  [raw sql] ()
+base.py [LINE:1901] #INFO     [2024-02-05 13:57:52,010]  select current_schema()
+base.py [LINE:1906] #INFO     [2024-02-05 13:57:52,012]  [raw sql] ()
+base.py [LINE:1901] #INFO     [2024-02-05 13:57:52,014]  show standard_conforming_strings
+base.py [LINE:1906] #INFO     [2024-02-05 13:57:52,015]  [raw sql] ()
+base.py [LINE:1091] #INFO     [2024-02-05 13:57:52,018]  BEGIN (implicit)
+base.py [LINE:1901] #INFO     [2024-02-05 13:57:52,023]  SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+base.py [LINE:1906] #INFO     [2024-02-05 13:57:52,024]  [generated in 0.00145s] ('admins', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+base.py [LINE:1901] #INFO     [2024-02-05 13:57:52,035]  SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+base.py [LINE:1906] #INFO     [2024-02-05 13:57:52,036]  [cached since 0.01324s ago] ('registrations', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+base.py [LINE:1901] #INFO     [2024-02-05 13:57:52,038]  SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+base.py [LINE:1906] #INFO     [2024-02-05 13:57:52,039]  [cached since 0.01665s ago] ('Applications', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+base.py [LINE:1901] #INFO     [2024-02-05 13:57:52,041]  SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+base.py [LINE:1906] #INFO     [2024-02-05 13:57:52,042]  [cached since 0.0196s ago] ('shops', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+base.py [LINE:1134] #INFO     [2024-02-05 13:57:52,044]  COMMIT
+dispatcher.py [LINE:359] #INFO     [2024-02-05 13:57:52,495]  Start polling.
+base.py [LINE:1091] #INFO     [2024-02-05 13:57:58,603]  BEGIN (implicit)
+base.py [LINE:1901] #INFO     [2024-02-05 13:57:58,610]  SELECT admins.user_id, admins.first_name, admins.last_name, admins.user_name, admins.status, admins.flag, admins.access, admins.created_at, admins.updated_at 
+FROM admins 
+WHERE admins.user_id = $1::BIGINT AND admins.flag = $2::VARCHAR
+base.py [LINE:1906] #INFO     [2024-02-05 13:57:58,611]  [generated in 0.00144s] (622836592, 'admin')
+base.py [LINE:1091] #INFO     [2024-02-05 13:58:11,521]  BEGIN (implicit)
+base.py [LINE:1901] #INFO     [2024-02-05 13:58:11,524]  SELECT registrations.user_id, registrations.tg_first_name, registrations.tg_last_name, registrations.famils, registrations.username, registrations.phone, registrations.magazin, registrations.status, registrations.access, registrations.reason, registrations.created_at, registrations.updated_at 
+FROM registrations 
+WHERE registrations.user_id = $1::BIGINT
+base.py [LINE:1906] #INFO     [2024-02-05 13:58:11,525]  [generated in 0.00168s] (622836592,)
+base.py [LINE:1901] #INFO     [2024-02-05 13:58:11,531]  SELECT registrations.user_id, registrations.tg_first_name, registrations.tg_last_name, registrations.famils, registrations.username, registrations.phone, registrations.magazin, registrations.status, registrations.access, registrations.reason, registrations.created_at, registrations.updated_at 
+FROM registrations 
+WHERE registrations.user_id = $1::BIGINT AND registrations.status = $2::VARCHAR
+base.py [LINE:1906] #INFO     [2024-02-05 13:58:11,533]  [generated in 0.00164s] (622836592, 'active')
+base.py [LINE:1091] #INFO     [2024-02-05 13:58:12,915]  BEGIN (implicit)
+base.py [LINE:1901] #INFO     [2024-02-05 13:58:12,916]  SELECT registrations.user_id, registrations.tg_first_name, registrations.tg_last_name, registrations.famils, registrations.username, registrations.phone, registrations.magazin, registrations.status, registrations.access, registrations.reason, registrations.created_at, registrations.updated_at 
+FROM registrations 
+WHERE registrations.user_id = $1::BIGINT AND registrations.status = $2::VARCHAR
+base.py [LINE:1906] #INFO     [2024-02-05 13:58:12,917]  [cached since 1.386s ago] (622836592, 'active')
+base.py [LINE:1091] #INFO     [2024-02-05 13:58:14,407]  BEGIN (implicit)
+base.py [LINE:1901] #INFO     [2024-02-05 13:58:14,408]  SELECT registrations.user_id, registrations.tg_first_name, registrations.tg_last_name, registrations.famils, registrations.username, registrations.phone, registrations.magazin, registrations.status, registrations.access, registrations.reason, registrations.created_at, registrations.updated_at 
+FROM registrations 
+WHERE registrations.user_id = $1::BIGINT
+base.py [LINE:1906] #INFO     [2024-02-05 13:58:14,409]  [cached since 2.885s ago] (622836592,)
+dispatcher.py [LINE:436] #INFO     [2024-02-05 14:01:10,385]  Stop polling...
+executor.py [LINE:329] #WARNING  [2024-02-05 14:01:10,387]  Goodbye!
+executor.py [LINE:362] #INFO     [2024-02-05 14:01:13,503]  Bot: Testing bot [@archiewhitebot_bot]
+base.py [LINE:1901] #INFO     [2024-02-05 14:01:13,702]  select pg_catalog.version()
+base.py [LINE:1906] #INFO     [2024-02-05 14:01:13,703]  [raw sql] ()
+base.py [LINE:1901] #INFO     [2024-02-05 14:01:13,706]  select current_schema()
+base.py [LINE:1906] #INFO     [2024-02-05 14:01:13,707]  [raw sql] ()
+base.py [LINE:1901] #INFO     [2024-02-05 14:01:13,709]  show standard_conforming_strings
+base.py [LINE:1906] #INFO     [2024-02-05 14:01:13,711]  [raw sql] ()
+base.py [LINE:1091] #INFO     [2024-02-05 14:01:13,713]  BEGIN (implicit)
+base.py [LINE:1901] #INFO     [2024-02-05 14:01:13,717]  SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+base.py [LINE:1906] #INFO     [2024-02-05 14:01:13,718]  [generated in 0.00137s] ('admins', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+base.py [LINE:1901] #INFO     [2024-02-05 14:01:13,728]  SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+base.py [LINE:1906] #INFO     [2024-02-05 14:01:13,730]  [cached since 0.01274s ago] ('registrations', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+base.py [LINE:1901] #INFO     [2024-02-05 14:01:13,731]  SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+base.py [LINE:1906] #INFO     [2024-02-05 14:01:13,732]  [cached since 0.01557s ago] ('Applications', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+base.py [LINE:1901] #INFO     [2024-02-05 14:01:13,734]  SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+base.py [LINE:1906] #INFO     [2024-02-05 14:01:13,735]  [cached since 0.01829s ago] ('shops', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+base.py [LINE:1134] #INFO     [2024-02-05 14:01:13,737]  COMMIT
+dispatcher.py [LINE:359] #INFO     [2024-02-05 14:01:14,144]  Start polling.
+base.py [LINE:1091] #INFO     [2024-02-05 14:01:26,163]  BEGIN (implicit)
+base.py [LINE:1901] #INFO     [2024-02-05 14:01:26,170]  SELECT registrations.user_id, registrations.tg_first_name, registrations.tg_last_name, registrations.famils, registrations.username, registrations.phone, registrations.magazin, registrations.status, registrations.access, registrations.reason, registrations.created_at, registrations.updated_at 
+FROM registrations 
+WHERE registrations.user_id = $1::BIGINT
+base.py [LINE:1906] #INFO     [2024-02-05 14:01:26,171]  [generated in 0.00137s] (622836592,)
+base.py [LINE:1901] #INFO     [2024-02-05 14:01:26,177]  SELECT registrations.user_id, registrations.tg_first_name, registrations.tg_last_name, registrations.famils, registrations.username, registrations.phone, registrations.magazin, registrations.status, registrations.access, registrations.reason, registrations.created_at, registrations.updated_at 
+FROM registrations 
+WHERE registrations.user_id = $1::BIGINT AND registrations.status = $2::VARCHAR
+base.py [LINE:1906] #INFO     [2024-02-05 14:01:26,178]  [generated in 0.00143s] (622836592, 'active')
+base.py [LINE:1091] #INFO     [2024-02-05 14:01:27,848]  BEGIN (implicit)
+base.py [LINE:1901] #INFO     [2024-02-05 14:01:27,851]  SELECT registrations.user_id, registrations.tg_first_name, registrations.tg_last_name, registrations.famils, registrations.username, registrations.phone, registrations.magazin, registrations.status, registrations.access, registrations.reason, registrations.created_at, registrations.updated_at 
+FROM registrations 
+WHERE registrations.user_id = $1::BIGINT AND registrations.status = $2::VARCHAR
+base.py [LINE:1906] #INFO     [2024-02-05 14:01:27,852]  [cached since 1.675s ago] (622836592, 'active')
+base.py [LINE:1091] #INFO     [2024-02-05 14:01:29,541]  BEGIN (implicit)
+base.py [LINE:1901] #INFO     [2024-02-05 14:01:29,543]  SELECT registrations.user_id, registrations.tg_first_name, registrations.tg_last_name, registrations.famils, registrations.username, registrations.phone, registrations.magazin, registrations.status, registrations.access, registrations.reason, registrations.created_at, registrations.updated_at 
+FROM registrations 
+WHERE registrations.user_id = $1::BIGINT
+base.py [LINE:1906] #INFO     [2024-02-05 14:01:29,544]  [cached since 3.374s ago] (622836592,)
+base.py [LINE:1091] #INFO     [2024-02-05 14:01:35,876]  BEGIN (implicit)
+base.py [LINE:1901] #INFO     [2024-02-05 14:01:35,879]  SELECT admins.user_id, admins.first_name, admins.last_name, admins.user_name, admins.status, admins.flag, admins.access, admins.created_at, admins.updated_at 
+FROM admins 
+WHERE admins.user_id = $1::BIGINT AND admins.flag = $2::VARCHAR
+base.py [LINE:1906] #INFO     [2024-02-05 14:01:35,880]  [generated in 0.00123s] (622836592, 'admin')
+base.py [LINE:1091] #INFO     [2024-02-05 14:04:39,188]  BEGIN (implicit)
+base.py [LINE:1901] #INFO     [2024-02-05 14:04:39,190]  SELECT admins.user_id, admins.first_name, admins.last_name, admins.user_name, admins.status, admins.flag, admins.access, admins.created_at, admins.updated_at 
+FROM admins 
+WHERE admins.user_id = $1::BIGINT AND admins.flag = $2::VARCHAR
+base.py [LINE:1906] #INFO     [2024-02-05 14:04:39,191]  [cached since 183.3s ago] (622836592, 'admin')
+dispatcher.py [LINE:436] #INFO     [2024-02-05 14:06:39,822]  Stop polling...
+executor.py [LINE:329] #WARNING  [2024-02-05 14:06:39,824]  Goodbye!
+executor.py [LINE:362] #INFO     [2024-02-05 14:06:42,898]  Bot: Testing bot [@archiewhitebot_bot]
+base.py [LINE:1901] #INFO     [2024-02-05 14:06:43,094]  select pg_catalog.version()
+base.py [LINE:1906] #INFO     [2024-02-05 14:06:43,095]  [raw sql] ()
+base.py [LINE:1901] #INFO     [2024-02-05 14:06:43,098]  select current_schema()
+base.py [LINE:1906] #INFO     [2024-02-05 14:06:43,099]  [raw sql] ()
+base.py [LINE:1901] #INFO     [2024-02-05 14:06:43,101]  show standard_conforming_strings
+base.py [LINE:1906] #INFO     [2024-02-05 14:06:43,103]  [raw sql] ()
+base.py [LINE:1091] #INFO     [2024-02-05 14:06:43,105]  BEGIN (implicit)
+base.py [LINE:1901] #INFO     [2024-02-05 14:06:43,109]  SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+base.py [LINE:1906] #INFO     [2024-02-05 14:06:43,111]  [generated in 0.00137s] ('admins', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+base.py [LINE:1901] #INFO     [2024-02-05 14:06:43,121]  SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+base.py [LINE:1906] #INFO     [2024-02-05 14:06:43,123]  [cached since 0.0136s ago] ('registrations', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+base.py [LINE:1901] #INFO     [2024-02-05 14:06:43,125]  SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+base.py [LINE:1906] #INFO     [2024-02-05 14:06:43,127]  [cached since 0.01733s ago] ('Applications', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+base.py [LINE:1901] #INFO     [2024-02-05 14:06:43,128]  SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+base.py [LINE:1906] #INFO     [2024-02-05 14:06:43,130]  [cached since 0.02048s ago] ('shops', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+base.py [LINE:1134] #INFO     [2024-02-05 14:06:43,131]  COMMIT
+dispatcher.py [LINE:359] #INFO     [2024-02-05 14:06:43,433]  Start polling.
+dispatcher.py [LINE:436] #INFO     [2024-02-05 14:17:34,917]  Stop polling...
+executor.py [LINE:329] #WARNING  [2024-02-05 14:17:34,919]  Goodbye!
+executor.py [LINE:362] #INFO     [2024-02-05 14:18:31,968]  Bot: Testing bot [@archiewhitebot_bot]
+base.py [LINE:1901] #INFO     [2024-02-05 14:18:32,172]  select pg_catalog.version()
+base.py [LINE:1906] #INFO     [2024-02-05 14:18:32,174]  [raw sql] ()
+base.py [LINE:1901] #INFO     [2024-02-05 14:18:32,177]  select current_schema()
+base.py [LINE:1906] #INFO     [2024-02-05 14:18:32,178]  [raw sql] ()
+base.py [LINE:1901] #INFO     [2024-02-05 14:18:32,180]  show standard_conforming_strings
+base.py [LINE:1906] #INFO     [2024-02-05 14:18:32,181]  [raw sql] ()
+base.py [LINE:1091] #INFO     [2024-02-05 14:18:32,184]  BEGIN (implicit)
+base.py [LINE:1901] #INFO     [2024-02-05 14:18:32,188]  SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+base.py [LINE:1906] #INFO     [2024-02-05 14:18:32,189]  [generated in 0.00135s] ('admins', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+base.py [LINE:1901] #INFO     [2024-02-05 14:18:32,200]  SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+base.py [LINE:1906] #INFO     [2024-02-05 14:18:32,201]  [cached since 0.01295s ago] ('registrations', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+base.py [LINE:1901] #INFO     [2024-02-05 14:18:32,203]  SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+base.py [LINE:1906] #INFO     [2024-02-05 14:18:32,204]  [cached since 0.01582s ago] ('Applications', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+base.py [LINE:1901] #INFO     [2024-02-05 14:18:32,206]  SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+base.py [LINE:1906] #INFO     [2024-02-05 14:18:32,207]  [cached since 0.01875s ago] ('shops', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+base.py [LINE:1134] #INFO     [2024-02-05 14:18:32,209]  COMMIT
+dispatcher.py [LINE:359] #INFO     [2024-02-05 14:18:32,532]  Start polling.
+base.py [LINE:1091] #INFO     [2024-02-05 14:18:57,021]  BEGIN (implicit)
+base.py [LINE:1901] #INFO     [2024-02-05 14:18:57,027]  SELECT registrations.user_id, registrations.tg_first_name, registrations.tg_last_name, registrations.famils, registrations.username, registrations.phone, registrations.magazin, registrations.status, registrations.access, registrations.reason, registrations.created_at, registrations.updated_at 
+FROM registrations 
+WHERE registrations.user_id = $1::BIGINT
+base.py [LINE:1906] #INFO     [2024-02-05 14:18:57,029]  [generated in 0.00140s] (622836592,)
+base.py [LINE:1901] #INFO     [2024-02-05 14:18:57,035]  SELECT registrations.user_id, registrations.tg_first_name, registrations.tg_last_name, registrations.famils, registrations.username, registrations.phone, registrations.magazin, registrations.status, registrations.access, registrations.reason, registrations.created_at, registrations.updated_at 
+FROM registrations 
+WHERE registrations.user_id = $1::BIGINT AND registrations.status = $2::VARCHAR
+base.py [LINE:1906] #INFO     [2024-02-05 14:18:57,037]  [generated in 0.00146s] (622836592, 'active')
+base.py [LINE:1091] #INFO     [2024-02-05 14:18:58,683]  BEGIN (implicit)
+base.py [LINE:1901] #INFO     [2024-02-05 14:18:58,684]  SELECT registrations.user_id, registrations.tg_first_name, registrations.tg_last_name, registrations.famils, registrations.username, registrations.phone, registrations.magazin, registrations.status, registrations.access, registrations.reason, registrations.created_at, registrations.updated_at 
+FROM registrations 
+WHERE registrations.user_id = $1::BIGINT AND registrations.status = $2::VARCHAR
+base.py [LINE:1906] #INFO     [2024-02-05 14:18:58,685]  [cached since 1.65s ago] (622836592, 'active')
+base.py [LINE:1091] #INFO     [2024-02-05 14:19:00,401]  BEGIN (implicit)
+base.py [LINE:1901] #INFO     [2024-02-05 14:19:00,403]  SELECT registrations.user_id, registrations.tg_first_name, registrations.tg_last_name, registrations.famils, registrations.username, registrations.phone, registrations.magazin, registrations.status, registrations.access, registrations.reason, registrations.created_at, registrations.updated_at 
+FROM registrations 
+WHERE registrations.user_id = $1::BIGINT
+base.py [LINE:1906] #INFO     [2024-02-05 14:19:00,404]  [cached since 3.376s ago] (622836592,)
+base.py [LINE:1091] #INFO     [2024-02-05 14:19:06,032]  BEGIN (implicit)
+base.py [LINE:1901] #INFO     [2024-02-05 14:19:06,034]  SELECT admins.user_id, admins.first_name, admins.last_name, admins.user_name, admins.status, admins.flag, admins.access, admins.created_at, admins.updated_at 
+FROM admins 
+WHERE admins.user_id = $1::BIGINT AND admins.flag = $2::VARCHAR
+base.py [LINE:1906] #INFO     [2024-02-05 14:19:06,035]  [generated in 0.00124s] (622836592, 'admin')
+base.py [LINE:1091] #INFO     [2024-02-05 14:19:19,611]  BEGIN (implicit)
+base.py [LINE:1901] #INFO     [2024-02-05 14:19:19,612]  SELECT registrations.user_id, registrations.tg_first_name, registrations.tg_last_name, registrations.famils, registrations.username, registrations.phone, registrations.magazin, registrations.status, registrations.access, registrations.reason, registrations.created_at, registrations.updated_at 
+FROM registrations 
+WHERE registrations.user_id = $1::BIGINT
+base.py [LINE:1906] #INFO     [2024-02-05 14:19:19,613]  [cached since 22.59s ago] (622836592,)
+base.py [LINE:1901] #INFO     [2024-02-05 14:19:19,618]  SELECT registrations.user_id, registrations.tg_first_name, registrations.tg_last_name, registrations.famils, registrations.username, registrations.phone, registrations.magazin, registrations.status, registrations.access, registrations.reason, registrations.created_at, registrations.updated_at 
+FROM registrations 
+WHERE registrations.user_id = $1::BIGINT AND registrations.status = $2::VARCHAR
+base.py [LINE:1906] #INFO     [2024-02-05 14:19:19,620]  [cached since 22.58s ago] (622836592, 'active')
+base.py [LINE:1091] #INFO     [2024-02-05 14:19:20,929]  BEGIN (implicit)
+base.py [LINE:1901] #INFO     [2024-02-05 14:19:20,931]  SELECT registrations.user_id, registrations.tg_first_name, registrations.tg_last_name, registrations.famils, registrations.username, registrations.phone, registrations.magazin, registrations.status, registrations.access, registrations.reason, registrations.created_at, registrations.updated_at 
+FROM registrations 
+WHERE registrations.user_id = $1::BIGINT AND registrations.status = $2::VARCHAR
+base.py [LINE:1906] #INFO     [2024-02-05 14:19:20,932]  [cached since 23.9s ago] (622836592, 'active')
+base.py [LINE:1091] #INFO     [2024-02-05 14:19:28,523]  BEGIN (implicit)
+base.py [LINE:1901] #INFO     [2024-02-05 14:19:28,524]  SELECT registrations.user_id, registrations.tg_first_name, registrations.tg_last_name, registrations.famils, registrations.username, registrations.phone, registrations.magazin, registrations.status, registrations.access, registrations.reason, registrations.created_at, registrations.updated_at 
+FROM registrations 
+WHERE registrations.user_id = $1::BIGINT
+base.py [LINE:1906] #INFO     [2024-02-05 14:19:28,526]  [cached since 31.5s ago] (622836592,)
+base.py [LINE:1901] #INFO     [2024-02-05 14:19:28,532]  SELECT max("Applications".app_id) AS max_1 
+FROM "Applications"
+base.py [LINE:1906] #INFO     [2024-02-05 14:19:28,533]  [generated in 0.00129s] ()
+base.py [LINE:1901] #INFO     [2024-02-05 14:19:28,550]  INSERT INTO "Applications" (app_id, user_id, status, tg_first_name, tg_last_name, famils, username, phone, magazin, text_app, time_create_app, reply_text_admin, by_admin, created_at, updated_at) VALUES ($1::BIGINT, $2::BIGINT, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR, $7::VARCHAR, $8::VARCHAR, $9::VARCHAR, $10::VARCHAR, $11::VARCHAR, $12::VARCHAR, $13::BIGINT, $14::TIMESTAMP WITHOUT TIME ZONE, $15::TIMESTAMP WITHOUT TIME ZONE) ON CONFLICT DO NOTHING RETURNING "Applications".app_id, "Applications".user_id, "Applications".status, "Applications".tg_first_name, "Applications".tg_last_name, "Applications".famils, "Applications".username, "Applications".phone, "Applications".magazin, "Applications".text_app, "Applications".time_create_app, "Applications".reply_text_admin, "Applications".by_admin, "Applications".created_at, "Applications".updated_at
+base.py [LINE:1906] #INFO     [2024-02-05 14:19:28,552]  [no key 0.00165s] (200, 622836592, '🚫 Заявка открыта!', 'ArchieWh1te', None, 'Тестов', 'Тест', '+79991234567', 'Магазин №13', 'тестовая заявка', '2024-02-05 - 14:18:31', 'NULL', 0, datetime.datetime(2024, 2, 5, 5, 19, 28, 550821), datetime.datetime(2024, 2, 5, 5, 19, 28, 550821))
+base.py [LINE:1134] #INFO     [2024-02-05 14:19:28,571]  COMMIT
+base.py [LINE:1091] #INFO     [2024-02-05 14:19:29,132]  BEGIN (implicit)
+base.py [LINE:1901] #INFO     [2024-02-05 14:19:29,133]  SELECT registrations.user_id, registrations.tg_first_name, registrations.tg_last_name, registrations.famils, registrations.username, registrations.phone, registrations.magazin, registrations.status, registrations.access, registrations.reason, registrations.created_at, registrations.updated_at 
+FROM registrations 
+WHERE registrations.user_id = $1::BIGINT
+base.py [LINE:1906] #INFO     [2024-02-05 14:19:29,134]  [cached since 32.11s ago] (622836592,)
+base.py [LINE:1091] #INFO     [2024-02-05 14:19:33,212]  BEGIN (implicit)
+base.py [LINE:1901] #INFO     [2024-02-05 14:19:33,214]  SELECT registrations.user_id, registrations.tg_first_name, registrations.tg_last_name, registrations.famils, registrations.username, registrations.phone, registrations.magazin, registrations.status, registrations.access, registrations.reason, registrations.created_at, registrations.updated_at 
+FROM registrations 
+WHERE registrations.user_id = $1::BIGINT
+base.py [LINE:1906] #INFO     [2024-02-05 14:19:33,215]  [cached since 36.19s ago] (622836592,)
+base.py [LINE:1901] #INFO     [2024-02-05 14:19:33,379]  SELECT admins.user_id, admins.first_name, admins.last_name, admins.user_name, admins.status, admins.flag, admins.access, admins.created_at, admins.updated_at 
+FROM admins 
+WHERE admins.user_id = $1::BIGINT
+base.py [LINE:1906] #INFO     [2024-02-05 14:19:33,380]  [generated in 0.00137s] (622836592,)
+base.py [LINE:1091] #INFO     [2024-02-05 14:20:04,515]  BEGIN (implicit)
+base.py [LINE:1901] #INFO     [2024-02-05 14:20:04,516]  SELECT registrations.user_id, registrations.tg_first_name, registrations.tg_last_name, registrations.famils, registrations.username, registrations.phone, registrations.magazin, registrations.status, registrations.access, registrations.reason, registrations.created_at, registrations.updated_at 
+FROM registrations 
+WHERE registrations.user_id = $1::BIGINT
+base.py [LINE:1906] #INFO     [2024-02-05 14:20:04,517]  [cached since 67.49s ago] (622836592,)
+base.py [LINE:1901] #INFO     [2024-02-05 14:20:04,523]  SELECT registrations.user_id, registrations.tg_first_name, registrations.tg_last_name, registrations.famils, registrations.username, registrations.phone, registrations.magazin, registrations.status, registrations.access, registrations.reason, registrations.created_at, registrations.updated_at 
+FROM registrations 
+WHERE registrations.user_id = $1::BIGINT AND registrations.status = $2::VARCHAR
+base.py [LINE:1906] #INFO     [2024-02-05 14:20:04,524]  [cached since 67.49s ago] (622836592, 'active')
+base.py [LINE:1091] #INFO     [2024-02-05 14:20:09,766]  BEGIN (implicit)
+base.py [LINE:1901] #INFO     [2024-02-05 14:20:09,767]  SELECT registrations.user_id, registrations.tg_first_name, registrations.tg_last_name, registrations.famils, registrations.username, registrations.phone, registrations.magazin, registrations.status, registrations.access, registrations.reason, registrations.created_at, registrations.updated_at 
+FROM registrations 
+WHERE registrations.user_id = $1::BIGINT AND registrations.status = $2::VARCHAR
+base.py [LINE:1906] #INFO     [2024-02-05 14:20:09,768]  [cached since 72.73s ago] (622836592, 'active')
+base.py [LINE:1091] #INFO     [2024-02-05 14:20:14,560]  BEGIN (implicit)
+base.py [LINE:1901] #INFO     [2024-02-05 14:20:14,561]  SELECT registrations.user_id, registrations.tg_first_name, registrations.tg_last_name, registrations.famils, registrations.username, registrations.phone, registrations.magazin, registrations.status, registrations.access, registrations.reason, registrations.created_at, registrations.updated_at 
+FROM registrations 
+WHERE registrations.user_id = $1::BIGINT
+base.py [LINE:1906] #INFO     [2024-02-05 14:20:14,563]  [cached since 77.54s ago] (622836592,)
+base.py [LINE:1901] #INFO     [2024-02-05 14:20:14,568]  SELECT max("Applications".app_id) AS max_1 
+FROM "Applications"
+base.py [LINE:1906] #INFO     [2024-02-05 14:20:14,569]  [cached since 46.04s ago] ()
+base.py [LINE:1901] #INFO     [2024-02-05 14:20:14,576]  INSERT INTO "Applications" (app_id, user_id, status, tg_first_name, tg_last_name, famils, username, phone, magazin, text_app, time_create_app, reply_text_admin, by_admin, created_at, updated_at) VALUES ($1::BIGINT, $2::BIGINT, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR, $7::VARCHAR, $8::VARCHAR, $9::VARCHAR, $10::VARCHAR, $11::VARCHAR, $12::VARCHAR, $13::BIGINT, $14::TIMESTAMP WITHOUT TIME ZONE, $15::TIMESTAMP WITHOUT TIME ZONE) ON CONFLICT DO NOTHING RETURNING "Applications".app_id, "Applications".user_id, "Applications".status, "Applications".tg_first_name, "Applications".tg_last_name, "Applications".famils, "Applications".username, "Applications".phone, "Applications".magazin, "Applications".text_app, "Applications".time_create_app, "Applications".reply_text_admin, "Applications".by_admin, "Applications".created_at, "Applications".updated_at
+base.py [LINE:1906] #INFO     [2024-02-05 14:20:14,577]  [no key 0.00131s] (201, 622836592, '🚫 Заявка открыта!', 'ArchieWh1te', None, 'Тестов', 'Тест', '+79991234567', 'Магазин №13', 'вопрос', '2024-02-05 - 14:18:31', 'NULL', 0, datetime.datetime(2024, 2, 5, 5, 20, 14, 576886), datetime.datetime(2024, 2, 5, 5, 20, 14, 576886))
+base.py [LINE:1134] #INFO     [2024-02-05 14:20:14,581]  COMMIT
+base.py [LINE:1091] #INFO     [2024-02-05 14:20:15,542]  BEGIN (implicit)
+base.py [LINE:1901] #INFO     [2024-02-05 14:20:15,544]  SELECT registrations.user_id, registrations.tg_first_name, registrations.tg_last_name, registrations.famils, registrations.username, registrations.phone, registrations.magazin, registrations.status, registrations.access, registrations.reason, registrations.created_at, registrations.updated_at 
+FROM registrations 
+WHERE registrations.user_id = $1::BIGINT
+base.py [LINE:1906] #INFO     [2024-02-05 14:20:15,545]  [cached since 78.52s ago] (622836592,)
+dispatcher.py [LINE:436] #INFO     [2024-02-05 14:20:55,137]  Stop polling...
+executor.py [LINE:329] #WARNING  [2024-02-05 14:20:55,139]  Goodbye!
+base.py [LINE:1033] #ERROR    [2024-02-05 14:20:55,174]  The garbage collector is trying to clean up non-checked-in connection <AdaptedConnection <asyncpg.connection.Connection object at 0x0000019484A747C0>>, which will be terminated.  Please ensure that SQLAlchemy pooled connections are returned to the pool explicitly, either by calling ``close()`` or by using appropriate context managers to manage their lifecycle.
+base.py [LINE:1033] #ERROR    [2024-02-05 14:20:55,178]  The garbage collector is trying to clean up non-checked-in connection <AdaptedConnection <asyncpg.connection.Connection object at 0x0000019484A74130>>, which will be terminated.  Please ensure that SQLAlchemy pooled connections are returned to the pool explicitly, either by calling ``close()`` or by using appropriate context managers to manage their lifecycle.
+executor.py [LINE:362] #INFO     [2024-02-05 14:20:58,288]  Bot: Testing bot [@archiewhitebot_bot]
+base.py [LINE:1901] #INFO     [2024-02-05 14:20:58,491]  select pg_catalog.version()
+base.py [LINE:1906] #INFO     [2024-02-05 14:20:58,493]  [raw sql] ()
+base.py [LINE:1901] #INFO     [2024-02-05 14:20:58,496]  select current_schema()
+base.py [LINE:1906] #INFO     [2024-02-05 14:20:58,497]  [raw sql] ()
+base.py [LINE:1901] #INFO     [2024-02-05 14:20:58,500]  show standard_conforming_strings
+base.py [LINE:1906] #INFO     [2024-02-05 14:20:58,501]  [raw sql] ()
+base.py [LINE:1091] #INFO     [2024-02-05 14:20:58,503]  BEGIN (implicit)
+base.py [LINE:1901] #INFO     [2024-02-05 14:20:58,508]  SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+base.py [LINE:1906] #INFO     [2024-02-05 14:20:58,510]  [generated in 0.00151s] ('admins', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+base.py [LINE:1901] #INFO     [2024-02-05 14:20:58,520]  SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+base.py [LINE:1906] #INFO     [2024-02-05 14:20:58,522]  [cached since 0.01356s ago] ('registrations', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+base.py [LINE:1901] #INFO     [2024-02-05 14:20:58,524]  SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+base.py [LINE:1906] #INFO     [2024-02-05 14:20:58,525]  [cached since 0.01662s ago] ('Applications', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+base.py [LINE:1901] #INFO     [2024-02-05 14:20:58,527]  SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+base.py [LINE:1906] #INFO     [2024-02-05 14:20:58,528]  [cached since 0.01953s ago] ('shops', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+base.py [LINE:1134] #INFO     [2024-02-05 14:20:58,529]  COMMIT
+dispatcher.py [LINE:359] #INFO     [2024-02-05 14:20:58,886]  Start polling.
+base.py [LINE:1091] #INFO     [2024-02-05 14:21:03,134]  BEGIN (implicit)
+base.py [LINE:1901] #INFO     [2024-02-05 14:21:03,140]  SELECT registrations.user_id, registrations.tg_first_name, registrations.tg_last_name, registrations.famils, registrations.username, registrations.phone, registrations.magazin, registrations.status, registrations.access, registrations.reason, registrations.created_at, registrations.updated_at 
+FROM registrations 
+WHERE registrations.user_id = $1::BIGINT
+base.py [LINE:1906] #INFO     [2024-02-05 14:21:03,142]  [generated in 0.00151s] (622836592,)
+base.py [LINE:1901] #INFO     [2024-02-05 14:21:03,296]  SELECT admins.user_id, admins.first_name, admins.last_name, admins.user_name, admins.status, admins.flag, admins.access, admins.created_at, admins.updated_at 
+FROM admins 
+WHERE admins.user_id = $1::BIGINT
+base.py [LINE:1906] #INFO     [2024-02-05 14:21:03,297]  [generated in 0.00143s] (622836592,)
+dispatcher.py [LINE:436] #INFO     [2024-02-05 14:21:44,032]  Stop polling...
+executor.py [LINE:329] #WARNING  [2024-02-05 14:21:44,034]  Goodbye!
+executor.py [LINE:362] #INFO     [2024-02-05 14:21:47,032]  Bot: Testing bot [@archiewhitebot_bot]
+base.py [LINE:1901] #INFO     [2024-02-05 14:21:47,231]  select pg_catalog.version()
+base.py [LINE:1906] #INFO     [2024-02-05 14:21:47,232]  [raw sql] ()
+base.py [LINE:1901] #INFO     [2024-02-05 14:21:47,235]  select current_schema()
+base.py [LINE:1906] #INFO     [2024-02-05 14:21:47,236]  [raw sql] ()
+base.py [LINE:1901] #INFO     [2024-02-05 14:21:47,239]  show standard_conforming_strings
+base.py [LINE:1906] #INFO     [2024-02-05 14:21:47,240]  [raw sql] ()
+base.py [LINE:1091] #INFO     [2024-02-05 14:21:47,243]  BEGIN (implicit)
+base.py [LINE:1901] #INFO     [2024-02-05 14:21:47,247]  SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+base.py [LINE:1906] #INFO     [2024-02-05 14:21:47,249]  [generated in 0.00144s] ('admins', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+base.py [LINE:1901] #INFO     [2024-02-05 14:21:47,260]  SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+base.py [LINE:1906] #INFO     [2024-02-05 14:21:47,261]  [cached since 0.01377s ago] ('registrations', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+base.py [LINE:1901] #INFO     [2024-02-05 14:21:47,263]  SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+base.py [LINE:1906] #INFO     [2024-02-05 14:21:47,264]  [cached since 0.01686s ago] ('Applications', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+base.py [LINE:1901] #INFO     [2024-02-05 14:21:47,266]  SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+base.py [LINE:1906] #INFO     [2024-02-05 14:21:47,268]  [cached since 0.02025s ago] ('shops', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+base.py [LINE:1134] #INFO     [2024-02-05 14:21:47,269]  COMMIT
+dispatcher.py [LINE:359] #INFO     [2024-02-05 14:21:47,584]  Start polling.
+base.py [LINE:1091] #INFO     [2024-02-05 14:21:51,342]  BEGIN (implicit)
+base.py [LINE:1901] #INFO     [2024-02-05 14:21:51,349]  SELECT registrations.user_id, registrations.tg_first_name, registrations.tg_last_name, registrations.famils, registrations.username, registrations.phone, registrations.magazin, registrations.status, registrations.access, registrations.reason, registrations.created_at, registrations.updated_at 
+FROM registrations 
+WHERE registrations.user_id = $1::BIGINT
+base.py [LINE:1906] #INFO     [2024-02-05 14:21:51,350]  [generated in 0.00149s] (622836592,)
+base.py [LINE:1901] #INFO     [2024-02-05 14:21:51,357]  SELECT registrations.user_id, registrations.tg_first_name, registrations.tg_last_name, registrations.famils, registrations.username, registrations.phone, registrations.magazin, registrations.status, registrations.access, registrations.reason, registrations.created_at, registrations.updated_at 
+FROM registrations 
+WHERE registrations.user_id = $1::BIGINT AND registrations.status = $2::VARCHAR
+base.py [LINE:1906] #INFO     [2024-02-05 14:21:51,358]  [generated in 0.00139s] (622836592, 'active')
+dispatcher.py [LINE:436] #INFO     [2024-02-05 14:22:21,713]  Stop polling...
+executor.py [LINE:329] #WARNING  [2024-02-05 14:22:21,715]  Goodbye!
+executor.py [LINE:362] #INFO     [2024-02-05 14:22:24,904]  Bot: Testing bot [@archiewhitebot_bot]
+base.py [LINE:1901] #INFO     [2024-02-05 14:22:25,106]  select pg_catalog.version()
+base.py [LINE:1906] #INFO     [2024-02-05 14:22:25,107]  [raw sql] ()
+base.py [LINE:1901] #INFO     [2024-02-05 14:22:25,110]  select current_schema()
+base.py [LINE:1906] #INFO     [2024-02-05 14:22:25,112]  [raw sql] ()
+base.py [LINE:1901] #INFO     [2024-02-05 14:22:25,114]  show standard_conforming_strings
+base.py [LINE:1906] #INFO     [2024-02-05 14:22:25,115]  [raw sql] ()
+base.py [LINE:1091] #INFO     [2024-02-05 14:22:25,117]  BEGIN (implicit)
+base.py [LINE:1901] #INFO     [2024-02-05 14:22:25,122]  SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+base.py [LINE:1906] #INFO     [2024-02-05 14:22:25,123]  [generated in 0.00158s] ('admins', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+base.py [LINE:1901] #INFO     [2024-02-05 14:22:25,135]  SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+base.py [LINE:1906] #INFO     [2024-02-05 14:22:25,136]  [cached since 0.01453s ago] ('registrations', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+base.py [LINE:1901] #INFO     [2024-02-05 14:22:25,138]  SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+base.py [LINE:1906] #INFO     [2024-02-05 14:22:25,139]  [cached since 0.01803s ago] ('Applications', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+base.py [LINE:1901] #INFO     [2024-02-05 14:22:25,141]  SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+base.py [LINE:1906] #INFO     [2024-02-05 14:22:25,142]  [cached since 0.02105s ago] ('shops', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+base.py [LINE:1134] #INFO     [2024-02-05 14:22:25,145]  COMMIT
+dispatcher.py [LINE:359] #INFO     [2024-02-05 14:22:25,444]  Start polling.
+base.py [LINE:1091] #INFO     [2024-02-05 14:22:29,026]  BEGIN (implicit)
+base.py [LINE:1901] #INFO     [2024-02-05 14:22:29,033]  SELECT admins.user_id, admins.first_name, admins.last_name, admins.user_name, admins.status, admins.flag, admins.access, admins.created_at, admins.updated_at 
+FROM admins 
+WHERE admins.user_id = $1::BIGINT AND admins.flag = $2::VARCHAR
+base.py [LINE:1906] #INFO     [2024-02-05 14:22:29,034]  [generated in 0.00140s] (622836592, 'admin')
+errors_handler.py [LINE:67] #ERROR    [2024-02-05 14:22:30,288]  Update: {"update_id": 659977366, "callback_query": {"id": "2675062796810423266", "from": {"id": 622836592, "is_bot": false, "first_name": "ArchieWh1te", "username": "archiewh1te", "language_code": "ru"}, "message": {"message_id": 9537, "from": {"id": 6963064831, "is_bot": true, "first_name": "Testing bot", "username": "archiewhitebot_bot"}, "chat": {"id": 622836592, "first_name": "ArchieWh1te", "username": "archiewh1te", "type": "private"}, "date": 1707142946, "edit_date": 1707142949, "text": "🗒 Выберите лог для скачивания:", "entities": [{"type": "bold", "offset": 3, "length": 28}], "reply_markup": {"inline_keyboard": [[{"text": "📔 logs_info 2024-02-05.log", "callback_data": "logs_info 2024-02-05.log"}], [{"text": "1 / 1", "callback_data": "total_server_logs"}], [{"text": "⬅ Назад", "callback_data": "logs"}]]}}, "chat_instance": "-6307590553760255059", "data": "logs_info 2024-02-05.log"}} 
+Exception: [Errno 2] No such file or directory: "logs/server/['logs_info 2024-02-05.log']"
+Traceback (most recent call last):
+  File "C:\Users\archiewh1te\AppData\Local\Programs\Python\Python310\lib\site-packages\aiogram\dispatcher\dispatcher.py", line 284, in process_update
+    return await self.callback_query_handlers.notify(update.callback_query)
+  File "C:\Users\archiewh1te\AppData\Local\Programs\Python\Python310\lib\site-packages\aiogram\dispatcher\handler.py", line 117, in notify
+    response = await handler_obj.handler(*args, **partial_data)
+  File "C:\Users\archiewh1te\PycharmProjects\support_bot_aiogram_2_SQLAlchemy\handlers\admins\admin_panel\download_logs.py", line 145, in download_logs_server
+    logs_file = InputFile(f'logs/server/{file_names}')
+  File "C:\Users\archiewh1te\AppData\Local\Programs\Python\Python310\lib\site-packages\aiogram\types\input_file.py", line 40, in __init__
+    self._file = open(path_or_bytesio, 'rb')
+FileNotFoundError: [Errno 2] No such file or directory: "logs/server/['logs_info 2024-02-05.log']"
+dispatcher.py [LINE:436] #INFO     [2024-02-05 14:23:34,893]  Stop polling...
+executor.py [LINE:329] #WARNING  [2024-02-05 14:23:34,895]  Goodbye!
+executor.py [LINE:362] #INFO     [2024-02-05 14:23:38,143]  Bot: Testing bot [@archiewhitebot_bot]
+base.py [LINE:1901] #INFO     [2024-02-05 14:23:38,351]  select pg_catalog.version()
+base.py [LINE:1906] #INFO     [2024-02-05 14:23:38,353]  [raw sql] ()
+base.py [LINE:1901] #INFO     [2024-02-05 14:23:38,356]  select current_schema()
+base.py [LINE:1906] #INFO     [2024-02-05 14:23:38,357]  [raw sql] ()
+base.py [LINE:1901] #INFO     [2024-02-05 14:23:38,360]  show standard_conforming_strings
+base.py [LINE:1906] #INFO     [2024-02-05 14:23:38,361]  [raw sql] ()
+base.py [LINE:1091] #INFO     [2024-02-05 14:23:38,363]  BEGIN (implicit)
+base.py [LINE:1901] #INFO     [2024-02-05 14:23:38,368]  SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+base.py [LINE:1906] #INFO     [2024-02-05 14:23:38,369]  [generated in 0.00142s] ('admins', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+base.py [LINE:1901] #INFO     [2024-02-05 14:23:38,380]  SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+base.py [LINE:1906] #INFO     [2024-02-05 14:23:38,381]  [cached since 0.01359s ago] ('registrations', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+base.py [LINE:1901] #INFO     [2024-02-05 14:23:38,383]  SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+base.py [LINE:1906] #INFO     [2024-02-05 14:23:38,385]  [cached since 0.0172s ago] ('Applications', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+base.py [LINE:1901] #INFO     [2024-02-05 14:23:38,387]  SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+base.py [LINE:1906] #INFO     [2024-02-05 14:23:38,388]  [cached since 0.02045s ago] ('shops', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+base.py [LINE:1134] #INFO     [2024-02-05 14:23:38,391]  COMMIT
+dispatcher.py [LINE:359] #INFO     [2024-02-05 14:23:38,717]  Start polling.
+base.py [LINE:1091] #INFO     [2024-02-05 14:23:42,787]  BEGIN (implicit)
+base.py [LINE:1901] #INFO     [2024-02-05 14:23:42,793]  SELECT admins.user_id, admins.first_name, admins.last_name, admins.user_name, admins.status, admins.flag, admins.access, admins.created_at, admins.updated_at 
+FROM admins 
+WHERE admins.user_id = $1::BIGINT AND admins.flag = $2::VARCHAR
+base.py [LINE:1906] #INFO     [2024-02-05 14:23:42,795]  [generated in 0.00142s] (622836592, 'admin')
+errors_handler.py [LINE:67] #ERROR    [2024-02-05 14:23:44,174]  Update: {"update_id": 659977370, "callback_query": {"id": "2675062796250365005", "from": {"id": 622836592, "is_bot": false, "first_name": "ArchieWh1te", "username": "archiewh1te", "language_code": "ru"}, "message": {"message_id": 9540, "from": {"id": 6963064831, "is_bot": true, "first_name": "Testing bot", "username": "archiewhitebot_bot"}, "chat": {"id": 622836592, "first_name": "ArchieWh1te", "username": "archiewh1te", "type": "private"}, "date": 1707143019, "edit_date": 1707143022, "text": "🗒 Выберите лог для скачивания:", "entities": [{"type": "bold", "offset": 3, "length": 28}], "reply_markup": {"inline_keyboard": [[{"text": "📔 logs_info 2024-02-05.log", "callback_data": "logs_info 2024-02-05.log"}], [{"text": "1 / 1", "callback_data": "total_server_logs"}], [{"text": "⬅ Назад", "callback_data": "logs"}]]}}, "chat_instance": "-6307590553760255059", "data": "logs_info 2024-02-05.log"}} 
+Exception: [Errno 2] No such file or directory: "logs/server/['logs_info 2024-02-05.log']"
+Traceback (most recent call last):
+  File "C:\Users\archiewh1te\AppData\Local\Programs\Python\Python310\lib\site-packages\aiogram\dispatcher\dispatcher.py", line 284, in process_update
+    return await self.callback_query_handlers.notify(update.callback_query)
+  File "C:\Users\archiewh1te\AppData\Local\Programs\Python\Python310\lib\site-packages\aiogram\dispatcher\handler.py", line 117, in notify
+    response = await handler_obj.handler(*args, **partial_data)
+  File "C:\Users\archiewh1te\PycharmProjects\support_bot_aiogram_2_SQLAlchemy\handlers\admins\admin_panel\download_logs.py", line 145, in download_logs_server
+    logs_file = InputFile(f'logs/server/{file_names}')
+  File "C:\Users\archiewh1te\AppData\Local\Programs\Python\Python310\lib\site-packages\aiogram\types\input_file.py", line 40, in __init__
+    self._file = open(path_or_bytesio, 'rb')
+FileNotFoundError: [Errno 2] No such file or directory: "logs/server/['logs_info 2024-02-05.log']"
+dispatcher.py [LINE:436] #INFO     [2024-02-05 14:25:16,008]  Stop polling...
+executor.py [LINE:329] #WARNING  [2024-02-05 14:25:16,010]  Goodbye!
+executor.py [LINE:362] #INFO     [2024-02-05 14:25:19,160]  Bot: Testing bot [@archiewhitebot_bot]
+base.py [LINE:1901] #INFO     [2024-02-05 14:25:19,358]  select pg_catalog.version()
+base.py [LINE:1906] #INFO     [2024-02-05 14:25:19,359]  [raw sql] ()
+base.py [LINE:1901] #INFO     [2024-02-05 14:25:19,362]  select current_schema()
+base.py [LINE:1906] #INFO     [2024-02-05 14:25:19,363]  [raw sql] ()
+base.py [LINE:1901] #INFO     [2024-02-05 14:25:19,365]  show standard_conforming_strings
+base.py [LINE:1906] #INFO     [2024-02-05 14:25:19,366]  [raw sql] ()
+base.py [LINE:1091] #INFO     [2024-02-05 14:25:19,369]  BEGIN (implicit)
+base.py [LINE:1901] #INFO     [2024-02-05 14:25:19,374]  SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+base.py [LINE:1906] #INFO     [2024-02-05 14:25:19,375]  [generated in 0.00143s] ('admins', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+base.py [LINE:1901] #INFO     [2024-02-05 14:25:19,386]  SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+base.py [LINE:1906] #INFO     [2024-02-05 14:25:19,388]  [cached since 0.01392s ago] ('registrations', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+base.py [LINE:1901] #INFO     [2024-02-05 14:25:19,390]  SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+base.py [LINE:1906] #INFO     [2024-02-05 14:25:19,391]  [cached since 0.01694s ago] ('Applications', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+base.py [LINE:1901] #INFO     [2024-02-05 14:25:19,393]  SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+base.py [LINE:1906] #INFO     [2024-02-05 14:25:19,394]  [cached since 0.01996s ago] ('shops', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+base.py [LINE:1134] #INFO     [2024-02-05 14:25:19,396]  COMMIT
+dispatcher.py [LINE:359] #INFO     [2024-02-05 14:25:19,732]  Start polling.
+base.py [LINE:1091] #INFO     [2024-02-05 14:25:23,823]  BEGIN (implicit)
+base.py [LINE:1901] #INFO     [2024-02-05 14:25:23,830]  SELECT admins.user_id, admins.first_name, admins.last_name, admins.user_name, admins.status, admins.flag, admins.access, admins.created_at, admins.updated_at 
+FROM admins 
+WHERE admins.user_id = $1::BIGINT AND admins.flag = $2::VARCHAR
+base.py [LINE:1906] #INFO     [2024-02-05 14:25:23,832]  [generated in 0.00159s] (622836592, 'admin')
+base.py [LINE:1091] #INFO     [2024-02-05 14:25:30,718]  BEGIN (implicit)
+base.py [LINE:1901] #INFO     [2024-02-05 14:25:30,720]  SELECT admins.user_id, admins.first_name, admins.last_name, admins.user_name, admins.status, admins.flag, admins.access, admins.created_at, admins.updated_at 
+FROM admins 
+WHERE admins.user_id = $1::BIGINT AND admins.flag = $2::VARCHAR
+base.py [LINE:1906] #INFO     [2024-02-05 14:25:30,721]  [cached since 6.891s ago] (622836592, 'admin')
+dispatcher.py [LINE:436] #INFO     [2024-02-05 14:26:20,951]  Stop polling...
+executor.py [LINE:329] #WARNING  [2024-02-05 14:26:20,953]  Goodbye!
+executor.py [LINE:362] #INFO     [2024-02-05 14:26:23,967]  Bot: Testing bot [@archiewhitebot_bot]
+base.py [LINE:1901] #INFO     [2024-02-05 14:26:24,165]  select pg_catalog.version()
+base.py [LINE:1906] #INFO     [2024-02-05 14:26:24,166]  [raw sql] ()
+base.py [LINE:1901] #INFO     [2024-02-05 14:26:24,169]  select current_schema()
+base.py [LINE:1906] #INFO     [2024-02-05 14:26:24,171]  [raw sql] ()
+base.py [LINE:1901] #INFO     [2024-02-05 14:26:24,173]  show standard_conforming_strings
+base.py [LINE:1906] #INFO     [2024-02-05 14:26:24,174]  [raw sql] ()
+base.py [LINE:1091] #INFO     [2024-02-05 14:26:24,176]  BEGIN (implicit)
+base.py [LINE:1901] #INFO     [2024-02-05 14:26:24,181]  SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+base.py [LINE:1906] #INFO     [2024-02-05 14:26:24,183]  [generated in 0.00139s] ('admins', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+base.py [LINE:1901] #INFO     [2024-02-05 14:26:24,195]  SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+base.py [LINE:1906] #INFO     [2024-02-05 14:26:24,196]  [cached since 0.01467s ago] ('registrations', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+base.py [LINE:1901] #INFO     [2024-02-05 14:26:24,198]  SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+base.py [LINE:1906] #INFO     [2024-02-05 14:26:24,199]  [cached since 0.01826s ago] ('Applications', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+base.py [LINE:1901] #INFO     [2024-02-05 14:26:24,201]  SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+base.py [LINE:1906] #INFO     [2024-02-05 14:26:24,202]  [cached since 0.02118s ago] ('shops', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+base.py [LINE:1134] #INFO     [2024-02-05 14:26:24,205]  COMMIT
+dispatcher.py [LINE:359] #INFO     [2024-02-05 14:26:24,563]  Start polling.
+base.py [LINE:1091] #INFO     [2024-02-05 14:26:35,577]  BEGIN (implicit)
+base.py [LINE:1901] #INFO     [2024-02-05 14:26:35,584]  SELECT registrations.user_id, registrations.tg_first_name, registrations.tg_last_name, registrations.famils, registrations.username, registrations.phone, registrations.magazin, registrations.status, registrations.access, registrations.reason, registrations.created_at, registrations.updated_at 
+FROM registrations 
+WHERE registrations.user_id = $1::BIGINT
+base.py [LINE:1906] #INFO     [2024-02-05 14:26:35,585]  [generated in 0.00158s] (622836592,)
+base.py [LINE:1901] #INFO     [2024-02-05 14:26:35,592]  SELECT registrations.user_id, registrations.tg_first_name, registrations.tg_last_name, registrations.famils, registrations.username, registrations.phone, registrations.magazin, registrations.status, registrations.access, registrations.reason, registrations.created_at, registrations.updated_at 
+FROM registrations 
+WHERE registrations.user_id = $1::BIGINT AND registrations.status = $2::VARCHAR
+base.py [LINE:1906] #INFO     [2024-02-05 14:26:35,593]  [generated in 0.00139s] (622836592, 'active')
+base.py [LINE:1091] #INFO     [2024-02-05 14:26:38,043]  BEGIN (implicit)
+base.py [LINE:1901] #INFO     [2024-02-05 14:26:38,044]  SELECT registrations.user_id, registrations.tg_first_name, registrations.tg_last_name, registrations.famils, registrations.username, registrations.phone, registrations.magazin, registrations.status, registrations.access, registrations.reason, registrations.created_at, registrations.updated_at 
+FROM registrations 
+WHERE registrations.user_id = $1::BIGINT AND registrations.status = $2::VARCHAR
+base.py [LINE:1906] #INFO     [2024-02-05 14:26:38,046]  [cached since 2.455s ago] (622836592, 'active')
+base.py [LINE:1091] #INFO     [2024-02-05 14:26:44,210]  BEGIN (implicit)
+base.py [LINE:1901] #INFO     [2024-02-05 14:26:44,211]  SELECT registrations.user_id, registrations.tg_first_name, registrations.tg_last_name, registrations.famils, registrations.username, registrations.phone, registrations.magazin, registrations.status, registrations.access, registrations.reason, registrations.created_at, registrations.updated_at 
+FROM registrations 
+WHERE registrations.user_id = $1::BIGINT
+base.py [LINE:1906] #INFO     [2024-02-05 14:26:44,212]  [cached since 8.629s ago] (622836592,)
+base.py [LINE:1901] #INFO     [2024-02-05 14:26:44,218]  SELECT max("Applications".app_id) AS max_1 
+FROM "Applications"
+base.py [LINE:1906] #INFO     [2024-02-05 14:26:44,220]  [generated in 0.00129s] ()
+base.py [LINE:1901] #INFO     [2024-02-05 14:26:44,228]  INSERT INTO "Applications" (app_id, user_id, status, tg_first_name, tg_last_name, famils, username, phone, magazin, text_app, time_create_app, reply_text_admin, by_admin, created_at, updated_at) VALUES ($1::BIGINT, $2::BIGINT, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR, $7::VARCHAR, $8::VARCHAR, $9::VARCHAR, $10::VARCHAR, $11::VARCHAR, $12::VARCHAR, $13::BIGINT, $14::TIMESTAMP WITHOUT TIME ZONE, $15::TIMESTAMP WITHOUT TIME ZONE) ON CONFLICT DO NOTHING RETURNING "Applications".app_id, "Applications".user_id, "Applications".status, "Applications".tg_first_name, "Applications".tg_last_name, "Applications".famils, "Applications".username, "Applications".phone, "Applications".magazin, "Applications".text_app, "Applications".time_create_app, "Applications".reply_text_admin, "Applications".by_admin, "Applications".created_at, "Applications".updated_at
+base.py [LINE:1906] #INFO     [2024-02-05 14:26:44,229]  [no key 0.00176s] (202, 622836592, '🚫 Заявка открыта!', 'ArchieWh1te', None, 'Тестов', 'Тест', '+79991234567', 'Магазин №13', 'ТЕСТОВАЯ ЗАЯВКА', '2024-02-05 - 14:26:23', 'NULL', 0, datetime.datetime(2024, 2, 5, 5, 26, 44, 228078), datetime.datetime(2024, 2, 5, 5, 26, 44, 228078))
+base.py [LINE:1134] #INFO     [2024-02-05 14:26:44,234]  COMMIT
+base.py [LINE:1091] #INFO     [2024-02-05 14:26:45,107]  BEGIN (implicit)
+base.py [LINE:1901] #INFO     [2024-02-05 14:26:45,109]  SELECT registrations.user_id, registrations.tg_first_name, registrations.tg_last_name, registrations.famils, registrations.username, registrations.phone, registrations.magazin, registrations.status, registrations.access, registrations.reason, registrations.created_at, registrations.updated_at 
+FROM registrations 
+WHERE registrations.user_id = $1::BIGINT
+base.py [LINE:1906] #INFO     [2024-02-05 14:26:45,110]  [cached since 9.527s ago] (622836592,)
+base.py [LINE:1091] #INFO     [2024-02-05 14:26:47,637]  BEGIN (implicit)
+base.py [LINE:1901] #INFO     [2024-02-05 14:26:47,638]  SELECT registrations.user_id, registrations.tg_first_name, registrations.tg_last_name, registrations.famils, registrations.username, registrations.phone, registrations.magazin, registrations.status, registrations.access, registrations.reason, registrations.created_at, registrations.updated_at 
+FROM registrations 
+WHERE registrations.user_id = $1::BIGINT
+base.py [LINE:1906] #INFO     [2024-02-05 14:26:47,639]  [cached since 12.06s ago] (622836592,)
+base.py [LINE:1901] #INFO     [2024-02-05 14:26:47,794]  SELECT admins.user_id, admins.first_name, admins.last_name, admins.user_name, admins.status, admins.flag, admins.access, admins.created_at, admins.updated_at 
+FROM admins 
+WHERE admins.user_id = $1::BIGINT
+base.py [LINE:1906] #INFO     [2024-02-05 14:26:47,796]  [generated in 0.00143s] (622836592,)
+base.py [LINE:1091] #INFO     [2024-02-05 14:26:52,122]  BEGIN (implicit)
+base.py [LINE:1901] #INFO     [2024-02-05 14:26:52,126]  UPDATE "Applications" SET reply_text_admin=$1::VARCHAR, by_admin=$2::BIGINT, updated_at=$3::TIMESTAMP WITHOUT TIME ZONE WHERE "Applications".app_id = $4::BIGINT RETURNING "Applications".app_id, "Applications".user_id, "Applications".status, "Applications".tg_first_name, "Applications".tg_last_name, "Applications".famils, "Applications".username, "Applications".phone, "Applications".magazin, "Applications".text_app, "Applications".time_create_app, "Applications".reply_text_admin, "Applications".by_admin, "Applications".created_at, "Applications".updated_at
+base.py [LINE:1906] #INFO     [2024-02-05 14:26:52,127]  [generated in 0.00152s] ('ОТВЕТ', 622836592, datetime.datetime(2024, 2, 5, 5, 26, 52, 125757), 202)
+base.py [LINE:1134] #INFO     [2024-02-05 14:26:52,136]  COMMIT
+base.py [LINE:1091] #INFO     [2024-02-05 14:26:57,668]  BEGIN (implicit)
+base.py [LINE:1901] #INFO     [2024-02-05 14:26:57,669]  SELECT registrations.user_id, registrations.tg_first_name, registrations.tg_last_name, registrations.famils, registrations.username, registrations.phone, registrations.magazin, registrations.status, registrations.access, registrations.reason, registrations.created_at, registrations.updated_at 
+FROM registrations 
+WHERE registrations.user_id = $1::BIGINT
+base.py [LINE:1906] #INFO     [2024-02-05 14:26:57,670]  [cached since 22.09s ago] (622836592,)
+base.py [LINE:1901] #INFO     [2024-02-05 14:26:57,833]  UPDATE "Applications" SET status=$1::VARCHAR, updated_at=$2::TIMESTAMP WITHOUT TIME ZONE WHERE "Applications".app_id = $3::BIGINT RETURNING "Applications".app_id, "Applications".user_id, "Applications".status, "Applications".tg_first_name, "Applications".tg_last_name, "Applications".famils, "Applications".username, "Applications".phone, "Applications".magazin, "Applications".text_app, "Applications".time_create_app, "Applications".reply_text_admin, "Applications".by_admin, "Applications".created_at, "Applications".updated_at
+base.py [LINE:1906] #INFO     [2024-02-05 14:26:57,835]  [generated in 0.00149s] ('✅ Заявка закрыта!', datetime.datetime(2024, 2, 5, 5, 26, 57, 833585), 202)
+base.py [LINE:1134] #INFO     [2024-02-05 14:26:57,838]  COMMIT
+dispatcher.py [LINE:436] #INFO     [2024-02-05 14:30:39,766]  Stop polling...
+executor.py [LINE:329] #WARNING  [2024-02-05 14:30:39,768]  Goodbye!
+base.py [LINE:1033] #ERROR    [2024-02-05 14:30:39,803]  The garbage collector is trying to clean up non-checked-in connection <AdaptedConnection <asyncpg.connection.Connection object at 0x000001C92DDAF5B0>>, which will be terminated.  Please ensure that SQLAlchemy pooled connections are returned to the pool explicitly, either by calling ``close()`` or by using appropriate context managers to manage their lifecycle.
+executor.py [LINE:362] #INFO     [2024-02-05 15:03:50,737]  Bot: Testing bot [@archiewhitebot_bot]
+base.py [LINE:1901] #INFO     [2024-02-05 15:03:50,977]  select pg_catalog.version()
+base.py [LINE:1906] #INFO     [2024-02-05 15:03:50,978]  [raw sql] ()
+base.py [LINE:1901] #INFO     [2024-02-05 15:03:50,982]  select current_schema()
+base.py [LINE:1906] #INFO     [2024-02-05 15:03:50,983]  [raw sql] ()
+base.py [LINE:1901] #INFO     [2024-02-05 15:03:50,985]  show standard_conforming_strings
+base.py [LINE:1906] #INFO     [2024-02-05 15:03:50,987]  [raw sql] ()
+base.py [LINE:1091] #INFO     [2024-02-05 15:03:50,990]  BEGIN (implicit)
+base.py [LINE:1901] #INFO     [2024-02-05 15:03:50,996]  SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+base.py [LINE:1906] #INFO     [2024-02-05 15:03:50,997]  [generated in 0.00160s] ('admins', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+base.py [LINE:1901] #INFO     [2024-02-05 15:03:51,010]  SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+base.py [LINE:1906] #INFO     [2024-02-05 15:03:51,011]  [cached since 0.01554s ago] ('registrations', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+base.py [LINE:1901] #INFO     [2024-02-05 15:03:51,013]  SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+base.py [LINE:1906] #INFO     [2024-02-05 15:03:51,014]  [cached since 0.01877s ago] ('Applications', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+base.py [LINE:1901] #INFO     [2024-02-05 15:03:51,016]  SELECT pg_catalog.pg_class.relname 
+FROM pg_catalog.pg_class JOIN pg_catalog.pg_namespace ON pg_catalog.pg_namespace.oid = pg_catalog.pg_class.relnamespace 
+WHERE pg_catalog.pg_class.relname = $1::VARCHAR AND pg_catalog.pg_class.relkind = ANY (ARRAY[$2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR]) AND pg_catalog.pg_table_is_visible(pg_catalog.pg_class.oid) AND pg_catalog.pg_namespace.nspname != $7::VARCHAR
+base.py [LINE:1906] #INFO     [2024-02-05 15:03:51,018]  [cached since 0.02212s ago] ('shops', 'r', 'p', 'f', 'v', 'm', 'pg_catalog')
+base.py [LINE:1134] #INFO     [2024-02-05 15:03:51,020]  COMMIT
+dispatcher.py [LINE:359] #INFO     [2024-02-05 15:03:51,395]  Start polling.
+base.py [LINE:1091] #INFO     [2024-02-05 15:03:56,366]  BEGIN (implicit)
+base.py [LINE:1901] #INFO     [2024-02-05 15:03:56,373]  SELECT registrations.user_id, registrations.tg_first_name, registrations.tg_last_name, registrations.famils, registrations.username, registrations.phone, registrations.magazin, registrations.status, registrations.access, registrations.reason, registrations.created_at, registrations.updated_at 
+FROM registrations 
+WHERE registrations.user_id = $1::BIGINT
+base.py [LINE:1906] #INFO     [2024-02-05 15:03:56,374]  [generated in 0.00163s] (622836592,)
+base.py [LINE:1901] #INFO     [2024-02-05 15:03:56,381]  SELECT registrations.user_id, registrations.tg_first_name, registrations.tg_last_name, registrations.famils, registrations.username, registrations.phone, registrations.magazin, registrations.status, registrations.access, registrations.reason, registrations.created_at, registrations.updated_at 
+FROM registrations 
+WHERE registrations.user_id = $1::BIGINT AND registrations.status = $2::VARCHAR
+base.py [LINE:1906] #INFO     [2024-02-05 15:03:56,383]  [generated in 0.00149s] (622836592, 'active')
+base.py [LINE:1091] #INFO     [2024-02-05 15:03:58,090]  BEGIN (implicit)
+base.py [LINE:1901] #INFO     [2024-02-05 15:03:58,092]  SELECT registrations.user_id, registrations.tg_first_name, registrations.tg_last_name, registrations.famils, registrations.username, registrations.phone, registrations.magazin, registrations.status, registrations.access, registrations.reason, registrations.created_at, registrations.updated_at 
+FROM registrations 
+WHERE registrations.user_id = $1::BIGINT AND registrations.status = $2::VARCHAR
+base.py [LINE:1906] #INFO     [2024-02-05 15:03:58,093]  [cached since 1.712s ago] (622836592, 'active')
+base.py [LINE:1091] #INFO     [2024-02-05 15:04:06,585]  BEGIN (implicit)
+base.py [LINE:1901] #INFO     [2024-02-05 15:04:06,587]  SELECT registrations.user_id, registrations.tg_first_name, registrations.tg_last_name, registrations.famils, registrations.username, registrations.phone, registrations.magazin, registrations.status, registrations.access, registrations.reason, registrations.created_at, registrations.updated_at 
+FROM registrations 
+WHERE registrations.user_id = $1::BIGINT
+base.py [LINE:1906] #INFO     [2024-02-05 15:04:06,588]  [cached since 10.21s ago] (622836592,)
+base.py [LINE:1901] #INFO     [2024-02-05 15:04:06,595]  SELECT max("Applications".app_id) AS max_1 
+FROM "Applications"
+base.py [LINE:1906] #INFO     [2024-02-05 15:04:06,597]  [generated in 0.00152s] ()
+base.py [LINE:1901] #INFO     [2024-02-05 15:04:06,606]  INSERT INTO "Applications" (app_id, user_id, status, tg_first_name, tg_last_name, famils, username, phone, magazin, text_app, time_create_app, reply_text_admin, by_admin, created_at, updated_at) VALUES ($1::BIGINT, $2::BIGINT, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR, $7::VARCHAR, $8::VARCHAR, $9::VARCHAR, $10::VARCHAR, $11::VARCHAR, $12::VARCHAR, $13::BIGINT, $14::TIMESTAMP WITHOUT TIME ZONE, $15::TIMESTAMP WITHOUT TIME ZONE) ON CONFLICT DO NOTHING RETURNING "Applications".app_id, "Applications".user_id, "Applications".status, "Applications".tg_first_name, "Applications".tg_last_name, "Applications".famils, "Applications".username, "Applications".phone, "Applications".magazin, "Applications".text_app, "Applications".time_create_app, "Applications".reply_text_admin, "Applications".by_admin, "Applications".created_at, "Applications".updated_at
+base.py [LINE:1906] #INFO     [2024-02-05 15:04:06,607]  [no key 0.00152s] (203, 622836592, '🚫 Заявка открыта!', 'ArchieWh1te', None, 'Тестов', 'Тест', '+79991234567', 'Магазин №13', 'последняя проверка', '2024-02-05 - 15:03:50', 'NULL', 0, datetime.datetime(2024, 2, 5, 6, 4, 6, 605218), datetime.datetime(2024, 2, 5, 6, 4, 6, 605218))
+base.py [LINE:1134] #INFO     [2024-02-05 15:04:06,613]  COMMIT
+base.py [LINE:1091] #INFO     [2024-02-05 15:04:07,755]  BEGIN (implicit)
+base.py [LINE:1901] #INFO     [2024-02-05 15:04:07,757]  SELECT registrations.user_id, registrations.tg_first_name, registrations.tg_last_name, registrations.famils, registrations.username, registrations.phone, registrations.magazin, registrations.status, registrations.access, registrations.reason, registrations.created_at, registrations.updated_at 
+FROM registrations 
+WHERE registrations.user_id = $1::BIGINT
+base.py [LINE:1906] #INFO     [2024-02-05 15:04:07,758]  [cached since 11.39s ago] (622836592,)
+base.py [LINE:1091] #INFO     [2024-02-05 15:04:12,566]  BEGIN (implicit)
+base.py [LINE:1901] #INFO     [2024-02-05 15:04:12,567]  SELECT registrations.user_id, registrations.tg_first_name, registrations.tg_last_name, registrations.famils, registrations.username, registrations.phone, registrations.magazin, registrations.status, registrations.access, registrations.reason, registrations.created_at, registrations.updated_at 
+FROM registrations 
+WHERE registrations.user_id = $1::BIGINT
+base.py [LINE:1906] #INFO     [2024-02-05 15:04:12,569]  [cached since 16.2s ago] (622836592,)
+base.py [LINE:1901] #INFO     [2024-02-05 15:04:12,753]  SELECT admins.user_id, admins.first_name, admins.last_name, admins.user_name, admins.status, admins.flag, admins.access, admins.created_at, admins.updated_at 
+FROM admins 
+WHERE admins.user_id = $1::BIGINT
+base.py [LINE:1906] #INFO     [2024-02-05 15:04:12,755]  [generated in 0.00152s] (622836592,)
+base.py [LINE:1091] #INFO     [2024-02-05 15:04:19,847]  BEGIN (implicit)
+base.py [LINE:1901] #INFO     [2024-02-05 15:04:19,850]  UPDATE "Applications" SET reply_text_admin=$1::VARCHAR, by_admin=$2::BIGINT, updated_at=$3::TIMESTAMP WITHOUT TIME ZONE WHERE "Applications".app_id = $4::BIGINT RETURNING "Applications".app_id, "Applications".user_id, "Applications".status, "Applications".tg_first_name, "Applications".tg_last_name, "Applications".famils, "Applications".username, "Applications".phone, "Applications".magazin, "Applications".text_app, "Applications".time_create_app, "Applications".reply_text_admin, "Applications".by_admin, "Applications".created_at, "Applications".updated_at
+base.py [LINE:1906] #INFO     [2024-02-05 15:04:19,851]  [generated in 0.00133s] ('ответ на последнюю проверку', 622836592, datetime.datetime(2024, 2, 5, 6, 4, 19, 850071), 203)
+base.py [LINE:1134] #INFO     [2024-02-05 15:04:19,857]  COMMIT
+base.py [LINE:1091] #INFO     [2024-02-05 15:04:21,908]  BEGIN (implicit)
+base.py [LINE:1901] #INFO     [2024-02-05 15:04:21,910]  SELECT registrations.user_id, registrations.tg_first_name, registrations.tg_last_name, registrations.famils, registrations.username, registrations.phone, registrations.magazin, registrations.status, registrations.access, registrations.reason, registrations.created_at, registrations.updated_at 
+FROM registrations 
+WHERE registrations.user_id = $1::BIGINT
+base.py [LINE:1906] #INFO     [2024-02-05 15:04:21,911]  [cached since 25.54s ago] (622836592,)
+base.py [LINE:1901] #INFO     [2024-02-05 15:04:22,081]  UPDATE "Applications" SET status=$1::VARCHAR, updated_at=$2::TIMESTAMP WITHOUT TIME ZONE WHERE "Applications".app_id = $3::BIGINT RETURNING "Applications".app_id, "Applications".user_id, "Applications".status, "Applications".tg_first_name, "Applications".tg_last_name, "Applications".famils, "Applications".username, "Applications".phone, "Applications".magazin, "Applications".text_app, "Applications".time_create_app, "Applications".reply_text_admin, "Applications".by_admin, "Applications".created_at, "Applications".updated_at
+base.py [LINE:1906] #INFO     [2024-02-05 15:04:22,083]  [generated in 0.00145s] ('✅ Заявка закрыта!', datetime.datetime(2024, 2, 5, 6, 4, 22, 81940), 203)
+base.py [LINE:1134] #INFO     [2024-02-05 15:04:22,086]  COMMIT
