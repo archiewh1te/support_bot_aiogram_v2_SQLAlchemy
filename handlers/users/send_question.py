@@ -408,13 +408,13 @@ async def app_closed(call: types.CallbackQuery, state: FSMContext, session: Asyn
         Returns:
             None
     """
-    await call.answer(cache_time=1)
+    await call.answer(cache_time=3)
     reply_msg = await call.message.reply(f'Вы успешно <b>закрыли</b> заявку. 👍')
     await call.message.answer(f'Чтобы задать вопрос сначала,\n'
                               f'нажмите кнопку <b>✉ Задать вопрос</b>', reply_markup=kb_start_question)
     user = await select_user(user_id=call.from_user.id, session=session)
     await bot.send_message(config.tg_bot.tech_chat_id,
-                           f'✅ Заявка от <b>{user.famils} {user.username}</b> из Организации <b>{user.magazin}</b> '
+                           f'✅ Заявка <b>№{app_id}</b> от <b>{user.famils} {user.username}</b> из Организации <b>{user.magazin}</b> '
                            f'успешно закрыта!')
 
     # Изменяем статус заявки в БД
@@ -447,7 +447,7 @@ async def app_open(call: types.CallbackQuery, state: FSMContext, session: AsyncS
         Returns:
             None
     """
-    await call.answer(cache_time=1)
+    await call.answer(cache_time=3)
     await call.message.delete()
     await state.finish()
     await call.message.answer('<b>💬 Продолжите диалог с тех.поддержкой:</b> \n\n'

@@ -136,14 +136,14 @@ async def edit_name(call: types.CallbackQuery, state: FSMContext, session: Async
     user_id = callback_data[1]
     users = await select_user(user_id=int(user_id), session=session)
     answer = call.message.text
-    global edit_famils
+    global edit_names
     kb_cancel = InlineKeyboardMarkup(row_width=1,
                                      inline_keyboard=[
                                          [
                                              InlineKeyboardButton(text='❌ Отменить', callback_data='quit')
                                          ]
                                      ])
-    edit_famils = await dp.bot.send_message(chat_id=call.message.chat.id,
+    edit_names = await dp.bot.send_message(chat_id=call.message.chat.id,
                                             text=f"Введите <b>Имя</b> для <b>{users.famils}</b> <b>{users.username}</b> :",
                                             reply_to_message_id=answer, reply_markup=kb_cancel)
     await state.update_data(user_id=user_id, reply_message_from_admin=edit_famils)
@@ -178,7 +178,7 @@ async def get_edit_text(message: types.Message, state: FSMContext, session: Asyn
     # Удаление сообщений после того как изменили Имя пользователю через 1 секунду
     await asyncio.sleep(1)
     await bot.delete_message(msg_chat_name, msg_id_name)
-    await edit_famils.delete()
+    await edit_names.delete()
 
 
 @dp.callback_query_handler(text='quit', state=[edit_name_user.text])

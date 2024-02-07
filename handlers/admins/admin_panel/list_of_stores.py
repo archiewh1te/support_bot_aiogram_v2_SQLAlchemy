@@ -9,7 +9,7 @@ from filters import IsCallbackPrivate, IsCallbackAdminCheck
 # ------------------------------------ БЛОК СПИСКА НАЗВАНИЯ МАГАЗИНОВ --------------------------------------------------
 
 # Определяем количество пользователей на одной странице
-USERS_PER_PAGE = 1
+STORES_PER_PAGE = 1
 
 
 @dp.callback_query_handler(IsCallbackPrivate(), text='list_stores')
@@ -45,15 +45,15 @@ async def show_shops_page(call, shops, page_number) -> None:
              None
         """
     shops = sorted(shops, key=lambda x: x.shop_id)  # Сортировка магазинов по имени
-    start_index = (page_number - 1) * USERS_PER_PAGE
-    end_index = start_index + USERS_PER_PAGE
+    start_index = (page_number - 1) * STORES_PER_PAGE
+    end_index = start_index + STORES_PER_PAGE
     shops_for_page = shops[start_index:end_index]
 
     # Создание клавиатуры страницы
     kb_all_shop = InlineKeyboardMarkup(row_width=1)
 
     # Создание кнопок пагинации
-    total_pages = -(-len(shops) // USERS_PER_PAGE)  # Округление количества страниц вверх
+    total_pages = -(-len(shops) // STORES_PER_PAGE)  # Округление количества страниц вверх
     page_buttons = generate_page_buttons(page_number, total_pages)
     kb_all_shop.row(*page_buttons)
 

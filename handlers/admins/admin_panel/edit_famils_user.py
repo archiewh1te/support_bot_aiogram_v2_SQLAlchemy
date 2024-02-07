@@ -72,7 +72,7 @@ async def show_users_page(call, users, page_number) -> None:
     btn_cancel = InlineKeyboardButton(text='⬅ Назад', callback_data='edit')
     kb_edit_famils.add(btn_cancel)
 
-    msg_users = await call.message.edit_text(f'<b>Выберите пользователя для миены Фамилии:</b> ', reply_markup=kb_edit_famils)
+    msg_users = await call.message.edit_text(f'<b>Выберите пользователя для смены Фамилии:</b> ', reply_markup=kb_edit_famils)
 
 
 def generate_page_buttons(page_number: int, total_pages: int) -> list:
@@ -171,18 +171,19 @@ async def get_edit_text(message: types.Message, state: FSMContext, session: Asyn
     data = await state.get_data()
     user_id = data.get('user_id')
     kb_back = InlineKeyboardMarkup(row_width=1)
-    btn_back = InlineKeyboardButton(text='⬅Назад', callback_data='edit_famils_users')
+    btn_back = InlineKeyboardButton(text='⬅ Назад', callback_data='edit_famils_users')
     kb_back.add(btn_back)
     await update_famils(user_id=int(user_id), famils=text, session=session, commit=True)
     users = await select_user(user_id=int(user_id), session=session)
     msg_edit_famils = await message.answer(
-        f'✅ Вы успешно сменили <b>Фамилию</b> для пользователя <b>{users.famils}</b> <b>{users.username}</b> на <code>{text}</code>',
+        f'✅ Вы успешно сменили <b>Фамилию</b> для пользователя <b>{users.famils}</b> <b>{users.username}</b> на <b>{text}</b>',
         reply_markup=kb_back)
     await state.finish()
 
     # Удаление сообщений после того как изменили Фамилию пользователю через 1 секунду
     await asyncio.sleep(1)
     await bot.delete_message(msg_chat_id, msg_id)
+    await msg_users.delete()
     await edit_famils.delete()
 
 
