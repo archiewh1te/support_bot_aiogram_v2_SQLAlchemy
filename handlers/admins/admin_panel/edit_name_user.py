@@ -144,9 +144,9 @@ async def edit_name(call: types.CallbackQuery, state: FSMContext, session: Async
                                          ]
                                      ])
     edit_names = await dp.bot.send_message(chat_id=call.message.chat.id,
-                                            text=f"Введите <b>Имя</b> для <b>{users.famils}</b> <b>{users.username}</b> :",
-                                            reply_to_message_id=answer, reply_markup=kb_cancel)
-    await state.update_data(user_id=user_id, reply_message_from_admin=edit_famils)
+                                           text=f"Введите <b>Имя</b> для <b>{users.famils}</b> <b>{users.username}</b> :",
+                                           reply_to_message_id=answer, reply_markup=kb_cancel)
+    await state.update_data(user_id=user_id, reply_message_from_admin=edit_names)
     await edit_name_user.text.set()
 
 
@@ -172,7 +172,8 @@ async def get_edit_text(message: types.Message, state: FSMContext, session: Asyn
     user_id = data.get('user_id')
     await update_username(user_id=int(user_id), username=text, session=session, commit=True)
     users = await select_user(user_id=int(user_id), session=session)
-    await message.answer(f'✅ Вы успешно сменили <b>Имя</b> для пользователя <b>{users.famils}</b> <b>{users.username}</b> на <code>{text}</code>')
+    await message.answer(
+        f'✅ Вы успешно сменили <b>Имя</b> для пользователя <b>{users.famils}</b> <b>{users.username}</b> на <code>{text}</code>')
     await state.finish()
 
     # Удаление сообщений после того как изменили Имя пользователю через 1 секунду
